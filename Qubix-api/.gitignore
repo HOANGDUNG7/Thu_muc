@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+coverage/
+.vite/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+*.log

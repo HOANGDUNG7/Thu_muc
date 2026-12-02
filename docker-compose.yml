@@ -1,0 +1,61 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: qubix-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: novatek
+      TZ: UTC
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_0900_ai_ci
+    ports:
+      # Dùng cổng 3307 ở máy host để tránh đụng MySQL đang cài sẵn trên cổng 3306 Windows
+      - "3307:3306"
+    volumes:
+      - qubix_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./Qubix-api
+      dockerfile: Dockerfile
+    container_name: qubix-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/novatek?createDatabaseIfNotExist=true&serverTimezone=UTC&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      UPLOAD_DIR: /app/uploads
+      FRONTEND_URL: ${FRONTEND_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      VNPAY_RETURN_URL: ${VNPAY_RETURN_URL}
+      VNPAY_SIMULATE: ${VNPAY_SIMULATE}
+      OAUTH_MOCK_ENABLED: ${OAUTH_MOCK_ENABLED}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED}
+    volumes:
+      # Mount trực tiếp thư mục ảnh hiện có để giữ nguyên 100% ảnh sản phẩm đã tải lên
+      - ./Qubix-api/uploads:/app/uploads
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./Qubix-web
+      dockerfile: Dockerfile
+    container_name: qubix-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  qubix_mysql_data:
