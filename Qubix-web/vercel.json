@@ -2,11 +2,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR_RENDER_BACKEND.onrender.com/api/:path*"
+      "destination": "https://qubix-api.onrender.com/api/:path*"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://YOUR_RENDER_BACKEND.onrender.com/uploads/:path*"
+      "destination": "https://qubix-api.onrender.com/uploads/:path*"
     },
     {
       "source": "/(.*)",

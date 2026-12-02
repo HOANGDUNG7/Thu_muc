@@ -10,4 +10,5 @@ coverage/
 !.env.example
 *.log
 Hình/
-qubix_backup.sql
+/qubix_backup.sql
+/qubix_aiven.sql
