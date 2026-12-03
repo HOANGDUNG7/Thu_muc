@@ -11,6 +11,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import ProductArt from '../components/art/ProductArt.jsx';
 import { RATING_LABELS, ReviewModal, StarRating } from '../components/product/ProductReviews.jsx';
 import { Breadcrumbs, EmptyState, ErrorState, Field, Loading, Pagination, StatusBadge } from '../components/ui/common.jsx';
+import Icon from '../components/ui/Icon.jsx';
 import { AddressBook } from '../components/address/AddressBook.jsx';
 import VietQrPaymentPanel from '../components/payment/VietQrPaymentPanel.jsx';
 
@@ -22,11 +23,15 @@ function Profile() {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
-  const ordersSummary = useAsync(() => api.orders.list({ page: 0, size: 5 }).catch(() => null), [user?.id]);
+  const ordersSummary = useAsync(() => api.orders.list({ page: 0, size: 3 }).catch(() => null), [user?.id]);
   const pendingReviews = useAsync(
     () => (api.reviews?.pending ? api.reviews.pending().catch(() => []) : Promise.resolve([])),
     [user?.id]
   );
+  const addressesSummary = useAsync(() => {
+    const addrApi = api.addresses || api.me?.addresses;
+    return addrApi?.list ? addrApi.list().catch(() => []) : Promise.resolve([]);
+  }, [user?.id]);
 
   useEffect(() => {
     if (user) {
@@ -60,40 +65,79 @@ function Profile() {
   };
 
   const totalOrders = ordersSummary.data?.totalElements ?? 0;
+  const recentOrders = ordersSummary.data?.content || [];
   const pendingCount = (pendingReviews.data || []).length;
+  const addressCount = (addressesSummary.data || []).length;
+  const isAdmin = String(user?.role || '').toUpperCase() === 'ADMIN';
 
   return (
     <div className="account-profile-wrap">
-      <div className="account-stats-grid" style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+      <div className="account-stats-grid">
         <Link to="/tai-khoan/don-hang" className="account-stat-card">
-          <span className="account-stat-label">Đơn hàng đã đặt</span>
+          <div className="account-stat-top">
+            <span className="account-stat-icon">
+              <Icon name="orders" size={18} />
+            </span>
+            <span className="account-stat-label">Đơn hàng đã đặt</span>
+          </div>
           <strong className="account-stat-value">{totalOrders}</strong>
           <small>Xem lịch sử mua hàng →</small>
         </Link>
-        <Link to="/tai-khoan/danh-gia" className="account-stat-card highlight">
-          <span className="account-stat-label">Chờ đánh giá</span>
+
+        <Link to="/tai-khoan/danh-gia" className={`account-stat-card${pendingCount > 0 ? ' highlight' : ''}`}>
+          <div className="account-stat-top">
+            <span className="account-stat-icon accent">
+              <Icon name="award" size={18} />
+            </span>
+            <span className="account-stat-label">Chờ đánh giá</span>
+          </div>
           <strong className="account-stat-value">{pendingCount}</strong>
-          <small>{pendingCount > 0 ? 'Đánh giá ngay sản phẩm đã mua →' : 'Đánh giá sản phẩm →'}</small>
+          <small>{pendingCount > 0 ? 'Đánh giá sản phẩm đã mua →' : 'Quản lý đánh giá →'}</small>
+        </Link>
+
+        <Link to="/tai-khoan/dia-chi" className="account-stat-card">
+          <div className="account-stat-top">
+            <span className="account-stat-icon blue">
+              <Icon name="mapPin" size={18} />
+            </span>
+            <span className="account-stat-label">Sổ địa chỉ</span>
+          </div>
+          <strong className="account-stat-value">{addressCount}</strong>
+          <small>{addressCount > 0 ? 'Quản lý địa chỉ nhận hàng →' : 'Thêm địa chỉ nhận hàng →'}</small>
         </Link>
       </div>
 
-      <form className="panel-card" onSubmit={submit} noValidate>
+      <form className="panel-card account-profile-card" onSubmit={submit} noValidate>
         <div className="account-user-banner">
           <div className="account-avatar-large" aria-hidden="true">
             {(user?.fullName || 'U').charAt(0).toUpperCase()}
           </div>
-          <div>
-            <h2>Hồ sơ của tôi</h2>
+          <div className="account-user-banner-copy">
+            <div className="account-user-title-row">
+              <h2>Hồ sơ của tôi</h2>
+              <span className="account-status-pill">
+                <Icon name="checkCircle" size={13} />
+                <span>{isAdmin ? 'Quản trị viên' : 'Tài khoản đã kích hoạt'}</span>
+              </span>
+            </div>
             <p className="account-user-sub">
-              Quản lý thông tin hồ sơ để bảo mật tài khoản và nhận thông tin đơn hàng chính xác.
+              Quản lý thông tin cá nhân để bảo mật tài khoản và tự động điền nhanh khi đặt hàng.
             </p>
           </div>
         </div>
 
-        <div className="form-grid">
+        <div className="form-grid account-form-grid">
           <div className="span-2">
-            <Field label="Email đăng nhập" htmlFor="pf-email" hint="Email dùng để đăng nhập và nhận thông báo đơn hàng, không thể thay đổi.">
-              <input id="pf-email" value={user?.email || ''} disabled />
+            <Field
+              label="Email đăng nhập"
+              htmlFor="pf-email"
+              hint="Email dùng để đăng nhập và nhận thông báo đơn hàng, không thể thay đổi."
+            >
+              <div className="account-readonly-input">
+                <Icon name="mail" size={16} className="account-input-icon" />
+                <input id="pf-email" value={user?.email || ''} disabled />
+                <span className="account-verified-chip">Cố định</span>
+              </div>
             </Field>
           </div>
           <Field label="Họ và tên *" htmlFor="pf-name" error={errors.fullName}>
@@ -104,7 +148,12 @@ function Profile() {
               onChange={(e) => setForm({ ...form, fullName: e.target.value })}
             />
           </Field>
-          <Field label="Số điện thoại" htmlFor="pf-phone" error={errors.phone} hint="Dùng để tự động điền nhanh khi đặt hàng.">
+          <Field
+            label="Số điện thoại"
+            htmlFor="pf-phone"
+            error={errors.phone}
+            hint="Số điện thoại 10 chữ số dùng khi giao hàng."
+          >
             <input
               id="pf-phone"
               inputMode="tel"
@@ -114,15 +163,74 @@ function Profile() {
             />
           </Field>
         </div>
-        <div className="btn-row" style={{ marginTop: '8px' }}>
-          <button type="submit" className="primary" disabled={busy}>
-            {busy ? 'Đang lưu…' : 'Lưu thay đổi'}
-          </button>
-          <Link to="/tai-khoan/mat-khau" className="secondary">
-            Đổi mật khẩu
-          </Link>
+
+        <div className="account-form-footer">
+          <span className="account-privacy-note">
+            <Icon name="shieldCheck" size={15} />
+            <span>Thông tin được bảo mật theo chính sách Qubix</span>
+          </span>
+          <div className="account-form-actions">
+            <Link to="/tai-khoan/mat-khau" className="secondary account-btn">
+              <Icon name="lock" size={15} />
+              <span>Đổi mật khẩu</span>
+            </Link>
+            <button type="submit" className="primary account-btn" disabled={busy}>
+              <Icon name="save" size={15} />
+              <span>{busy ? 'Đang lưu…' : 'Lưu thay đổi'}</span>
+            </button>
+          </div>
         </div>
       </form>
+
+      <section className="panel-card account-recent-card">
+        <div className="account-recent-head">
+          <div>
+            <h3>Đơn hàng gần đây</h3>
+            <p className="account-user-sub">Theo dõi nhanh trạng thái các đơn hàng mới nhất của bạn.</p>
+          </div>
+          <Link to="/tai-khoan/don-hang" className="account-text-link">
+            Xem tất cả →
+          </Link>
+        </div>
+
+        {recentOrders.length > 0 ? (
+          <div className="account-recent-list">
+            {recentOrders.map((o) => (
+              <Link
+                key={o.code}
+                to={`/tai-khoan/don-hang/${encodeURIComponent(o.code)}`}
+                className="account-recent-row"
+              >
+                <div className="account-recent-main">
+                  <strong>#{o.code}</strong>
+                  <span>{formatDateTime(o.createdAt)}</span>
+                </div>
+                <div className="account-recent-meta">
+                  <StatusBadge code={o.status} />
+                  <b>{money(o.totalAmount)}</b>
+                </div>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="account-recent-empty">
+            <div className="account-recent-empty-copy">
+              <strong>Bạn chưa có đơn hàng nào</strong>
+              <p>Khám phá các mẫu Laptop, Bàn phím, Chuột chính hãng và tận hưởng ưu đãi miễn phí vận chuyển.</p>
+            </div>
+            <div className="account-recent-empty-actions">
+              <Link to="/san-pham" className="primary account-btn">
+                Khám phá sản phẩm
+              </Link>
+              {addressCount === 0 && (
+                <Link to="/tai-khoan/dia-chi" className="secondary account-btn">
+                  Thêm địa chỉ
+                </Link>
+              )}
+            </div>
+          </div>
+        )}
+      </section>
     </div>
   );
 }
@@ -701,46 +809,62 @@ function Password() {
   };
 
   return (
-    <form className="panel-card" onSubmit={submit} noValidate>
-      <h2>Đổi mật khẩu</h2>
-      <p className="hint" style={{ marginBottom: '16px' }}>
-        Để bảo mật tài khoản, vui lòng không chia sẻ mật khẩu cho người khác.
-      </p>
-      <Field label="Mật khẩu hiện tại *" htmlFor="pw-cur" error={errors.currentPassword}>
-        <input
-          id="pw-cur"
-          type="password"
-          autoComplete="current-password"
-          value={form.currentPassword}
-          onChange={(e) => setForm({ ...form, currentPassword: e.target.value })}
-        />
-      </Field>
-      <Field
-        label="Mật khẩu mới *"
-        htmlFor="pw-new"
-        error={errors.newPassword}
-        hint={`Tối thiểu ${config.minPasswordLength} ký tự, khác mật khẩu hiện tại.`}
-      >
-        <input
-          id="pw-new"
-          type="password"
-          autoComplete="new-password"
-          value={form.newPassword}
-          onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
-        />
-      </Field>
-      <Field label="Nhập lại mật khẩu mới *" htmlFor="pw-conf" error={errors.confirm}>
-        <input
-          id="pw-conf"
-          type="password"
-          autoComplete="new-password"
-          value={form.confirm}
-          onChange={(e) => setForm({ ...form, confirm: e.target.value })}
-        />
-      </Field>
-      <button type="submit" className="primary" disabled={busy}>
-        {busy ? 'Đang lưu…' : 'Cập nhật mật khẩu'}
-      </button>
+    <form className="panel-card account-password-card" onSubmit={submit} noValidate>
+      <div className="account-user-banner">
+        <div className="account-avatar-large dark" aria-hidden="true">
+          <Icon name="lock" size={22} />
+        </div>
+        <div className="account-user-banner-copy">
+          <h2>Đổi mật khẩu</h2>
+          <p className="account-user-sub">
+            Để bảo mật tài khoản, vui lòng đặt mật khẩu mạnh và không chia sẻ cho người khác.
+          </p>
+        </div>
+      </div>
+
+      <div className="account-password-fields">
+        <Field label="Mật khẩu hiện tại *" htmlFor="pw-cur" error={errors.currentPassword}>
+          <input
+            id="pw-cur"
+            type="password"
+            autoComplete="current-password"
+            placeholder="Nhập mật khẩu hiện tại"
+            value={form.currentPassword}
+            onChange={(e) => setForm({ ...form, currentPassword: e.target.value })}
+          />
+        </Field>
+        <Field
+          label="Mật khẩu mới *"
+          htmlFor="pw-new"
+          error={errors.newPassword}
+          hint={`Tối thiểu ${config.minPasswordLength} ký tự, khác mật khẩu hiện tại.`}
+        >
+          <input
+            id="pw-new"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Nhập mật khẩu mới"
+            value={form.newPassword}
+            onChange={(e) => setForm({ ...form, newPassword: e.target.value })}
+          />
+        </Field>
+        <Field label="Nhập lại mật khẩu mới *" htmlFor="pw-conf" error={errors.confirm}>
+          <input
+            id="pw-conf"
+            type="password"
+            autoComplete="new-password"
+            placeholder="Xác nhận lại mật khẩu mới"
+            value={form.confirm}
+            onChange={(e) => setForm({ ...form, confirm: e.target.value })}
+          />
+        </Field>
+        <div style={{ marginTop: '12px' }}>
+          <button type="submit" className="primary account-btn" disabled={busy}>
+            <Icon name="shieldCheck" size={15} />
+            <span>{busy ? 'Đang lưu…' : 'Cập nhật mật khẩu'}</span>
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
@@ -763,31 +887,68 @@ export default function Account() {
   if (!ready) return <Loading />;
   if (!user) return <Navigate to={`/dang-nhap?redirect=${encodeURIComponent(location.pathname)}`} replace />;
 
+  const isAdmin = String(user?.role || '').toUpperCase() === 'ADMIN';
+
   return (
-    <main className="flow-page">
+    <main className="flow-page account-page">
       <Breadcrumbs items={[{ label: 'Trang chủ', to: '/' }, { label: 'Tài khoản' }]} />
       <div className="account-layout">
         <aside className="account-nav" aria-label="Tài khoản">
-          <p className="account-hello">
-            Xin chào, <b>{user.fullName}</b>
-          </p>
-          <NavLink to="/tai-khoan" end>
-            Hồ sơ
-          </NavLink>
-          <NavLink to="/tai-khoan/dia-chi">Sổ địa chỉ</NavLink>
-          <NavLink to="/tai-khoan/don-hang">Đơn hàng</NavLink>
-          <NavLink to="/tai-khoan/danh-gia">Đánh giá sản phẩm</NavLink>
-          <NavLink to="/tai-khoan/mat-khau">Đổi mật khẩu</NavLink>
-          <button
-            type="button"
-            className="link-button"
-            onClick={() => {
-              logout();
-              navigate('/');
-            }}
-          >
-            Đăng xuất
-          </button>
+          <div className="account-side-user">
+            <div className="account-side-avatar" aria-hidden="true">
+              {(user.fullName || 'U').charAt(0).toUpperCase()}
+            </div>
+            <div className="account-side-meta">
+              <strong title={user.fullName}>{user.fullName}</strong>
+              <span title={user.email}>{user.email}</span>
+              <span className={`account-role-tag${isAdmin ? ' is-admin' : ''}`}>
+                {isAdmin ? 'Quản trị viên' : 'Thành viên Qubix'}
+              </span>
+            </div>
+          </div>
+
+          <div className="account-nav-links">
+            <NavLink to="/tai-khoan" end>
+              <Icon name="user" size={16} />
+              <span>Hồ sơ của tôi</span>
+            </NavLink>
+            <NavLink to="/tai-khoan/dia-chi">
+              <Icon name="mapPin" size={16} />
+              <span>Sổ địa chỉ</span>
+            </NavLink>
+            <NavLink to="/tai-khoan/don-hang">
+              <Icon name="orders" size={16} />
+              <span>Đơn hàng của tôi</span>
+            </NavLink>
+            <NavLink to="/tai-khoan/danh-gia">
+              <Icon name="award" size={16} />
+              <span>Đánh giá sản phẩm</span>
+            </NavLink>
+            <NavLink to="/tai-khoan/mat-khau">
+              <Icon name="lock" size={16} />
+              <span>Đổi mật khẩu</span>
+            </NavLink>
+            {isAdmin && (
+              <Link to="/admin" className="account-admin-shortcut">
+                <Icon name="grid" size={16} />
+                <span>Trang quản trị</span>
+              </Link>
+            )}
+          </div>
+
+          <div className="account-nav-foot">
+            <button
+              type="button"
+              className="account-logout-btn"
+              onClick={() => {
+                logout();
+                navigate('/');
+              }}
+            >
+              <Icon name="logout" size={16} />
+              <span>Đăng xuất</span>
+            </button>
+          </div>
         </aside>
         <div className="account-content">{view}</div>
       </div>

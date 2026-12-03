@@ -8,7 +8,6 @@ import { Feedback } from './AdminShared.jsx';
 import { EMPTY_PRODUCT, flattenCategories, parseSpecsText, previewSlug, STATUS_LABEL, toVariantPayload } from './adminProductUtils.js';
 import {
   detectCategoryMismatch,
-  hasColorKeywordInName,
   resolveCategoryGroup,
   validateVariantFields,
 } from '../lib/catalogStandards.js';
@@ -62,7 +61,6 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
     }),
     [selectedCategory, selectedBrand, draft.name, product?.name]
   );
-  const showColorInNameWarning = (product?.variants?.length || 0) >= 2 && hasColorKeywordInName(draft.name);
   const categoryMismatchWarning = useMemo(
     () => detectCategoryMismatch(draft.name, categoryGroup),
     [draft.name, categoryGroup]
@@ -511,11 +509,6 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
                     value={draft.name}
                     onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                   />
-                  {showColorInNameWarning && (
-                    <p className="admin-soft-warning" role="status">
-                      Gợi ý đặt tên chuẩn: Sản phẩm đang có từ 2 biến thể trở lên nhưng tên chính vẫn chứa từ khóa màu sắc. Nên bỏ tên màu khỏi tên sản phẩm chính để tránh nhầm lẫn khi khách đổi màu.
-                    </p>
-                  )}
                 </Field>
                 <Field label="Slug (đường dẫn)" htmlFor="product-slug">
                   {product ? (
