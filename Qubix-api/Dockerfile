@@ -15,6 +15,6 @@ WORKDIR /app
 COPY --from=builder /build/target/qubix-api-*.jar app.jar
 COPY uploads/ /app/uploads/
 
-ENV JAVA_OPTS="-Xms128m -Xmx288m -XX:MaxMetaspaceSize=110m -XX:+UseSerialGC"
+ENV JAVA_OPTS="-Xms96m -Xmx240m -XX:MaxMetaspaceSize=144m -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Djava.awt.headless=true"
 EXPOSE 8080
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

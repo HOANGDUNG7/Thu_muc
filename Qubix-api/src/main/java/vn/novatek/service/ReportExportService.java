@@ -183,24 +183,18 @@ public class ReportExportService {
     }
 
     private static void autoSize(Sheet sheet, int cols) {
+        // Tính độ rộng cột thuần Java (không gọi sheet.autoSizeColumn/java.awt vốn chậm và tốn RAM trên Docker Alpine)
         DataFormatter formatter = new DataFormatter();
         for (int i = 0; i < cols; i++) {
-            try {
-                sheet.autoSizeColumn(i);
-                int width = sheet.getColumnWidth(i);
-                sheet.setColumnWidth(i, Math.min(Math.max(width + 600, 3600), 16000));
-            } catch (Throwable ignored) {
-                // Fallback an toàn cho môi trường Linux/Docker headless thiếu fontconfig/AWT fonts
-                int maxChars = 14;
-                for (Row row : sheet) {
-                    if (row.getRowNum() < 3) continue; // bỏ qua dòng tiêu đề dài ở đầu trang
-                    Cell c = row.getCell(i);
-                    if (c != null) {
-                        maxChars = Math.max(maxChars, formatter.formatCellValue(c).length());
-                    }
+            int maxChars = 14;
+            for (Row row : sheet) {
+                if (row.getRowNum() < 3) continue; // bỏ qua dòng tiêu đề dài ở đầu trang
+                Cell c = row.getCell(i);
+                if (c != null) {
+                    maxChars = Math.max(maxChars, formatter.formatCellValue(c).length());
                 }
-                sheet.setColumnWidth(i, Math.min(Math.max((maxChars + 4) * 280, 4000), 16000));
             }
+            sheet.setColumnWidth(i, Math.min(Math.max((maxChars + 4) * 280, 4000), 16000));
         }
     }
 
