@@ -41,7 +41,12 @@ export default function AdminHomeModules({
 
   useEffect(() => {
     if (initialEditing) {
-      setEditing({ ...initialEditing, config: { ...(initialEditing.config || {}) } });
+      setEditing((prev) => {
+        if (prev && initialEditing.id && prev.id === initialEditing.id) {
+          return prev;
+        }
+        return { ...initialEditing, config: { ...(initialEditing.config || {}) } };
+      });
     }
   }, [initialEditing]);
 
@@ -368,9 +373,47 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
   const [active, setActive] = useState(item.active !== false);
   const [config, setConfig] = useState(item.config || {});
   const [uploadingSlides, setUploadingSlides] = useState(false);
+  const [replacingSlideId, setReplacingSlideId] = useState(null);
   const [uploadError, setUploadError] = useState('');
   const [slideUrls, setSlideUrls] = useState({});
   const [deletingSlideId, setDeletingSlideId] = useState(null);
+
+  const persistExistingModuleConfig = async (nextConfig) => {
+    if (!item.id || !api.admin.homeModules?.update) return;
+    try {
+      await api.admin.homeModules.update(item.id, {
+        type,
+        name: (name || item.name || 'Banner Slider').trim(),
+        config: nextConfig,
+        active,
+      });
+    } catch {
+      /* người dùng vẫn có thể nhấn Lưu module thủ công */
+    }
+  };
+
+  const replaceSlideImage = async (slideItem, event) => {
+    const rawFile = event.target.files?.[0];
+    event.target.value = '';
+    if (!rawFile) return;
+    if (rawFile.size > 20 * 1024 * 1024) {
+      setUploadError(`Ảnh "${rawFile.name}" vượt quá 20 MB.`);
+      return;
+    }
+    setReplacingSlideId(slideItem.id);
+    setUploadError('');
+    try {
+      const optimized = await prepareUploadImage(rawFile);
+      const body = new FormData();
+      body.append('file', optimized);
+      await api.admin.homeContent.uploadImage(slideItem.id, body);
+      onContentAdded?.();
+    } catch (err) {
+      setUploadError(err.message || 'Không đổi được ảnh banner.');
+    } finally {
+      setReplacingSlideId(null);
+    }
+  };
 
   const deleteSlideItem = async (slideItem) => {
     if (!window.confirm(`Xóa ảnh “${slideItem.title}” khỏi kho ảnh banner?`)) return;
@@ -378,10 +421,10 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
     setUploadError('');
     try {
       await api.admin.homeContent.remove(slideItem.id);
-      setConfig((cur) => {
-        const existing = Array.isArray(cur.contentItemIds) ? cur.contentItemIds.map(Number) : [];
-        return { ...cur, contentItemIds: existing.filter((x) => x !== Number(slideItem.id)) };
-      });
+      const existing = Array.isArray(config.contentItemIds) ? config.contentItemIds.map(Number) : [];
+      const nextConfig = { ...config, contentItemIds: existing.filter((x) => x !== Number(slideItem.id)) };
+      setConfig(nextConfig);
+      await persistExistingModuleConfig(nextConfig);
       onContentAdded?.();
     } catch (err) {
       setUploadError(err.message || 'Không xóa được ảnh banner.');
@@ -446,10 +489,10 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
       }
 
       if (createdIds.length) {
-        setConfig((cur) => {
-          const existing = Array.isArray(cur.contentItemIds) ? cur.contentItemIds.map(Number) : [];
-          return { ...cur, contentItemIds: [...existing, ...createdIds] };
-        });
+        const existing = Array.isArray(config.contentItemIds) ? config.contentItemIds.map(Number) : [];
+        const nextConfig = { ...config, contentItemIds: [...existing, ...createdIds] };
+        setConfig(nextConfig);
+        await persistExistingModuleConfig(nextConfig);
         onContentAdded?.();
       }
     } catch (err) {
@@ -666,6 +709,20 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
                                       </button>
                                     </>
                                   )}
+                                  <label
+                                    className="admin-action"
+                                    style={{ cursor: replacingSlideId === c.id || busy ? 'wait' : 'pointer', margin: 0 }}
+                                    title="Đổi ảnh trực tiếp cho trang slide này"
+                                  >
+                                    <span>{replacingSlideId === c.id ? 'Đang tải…' : 'Đổi ảnh'}</span>
+                                    <input
+                                      type="file"
+                                      accept="image/jpeg,image/png,image/webp,image/avif"
+                                      disabled={replacingSlideId === c.id || uploadingSlides || busy}
+                                      onChange={(e) => replaceSlideImage(c, e)}
+                                      hidden
+                                    />
+                                  </label>
                                   <button
                                     type="button"
                                     className="admin-action danger"
