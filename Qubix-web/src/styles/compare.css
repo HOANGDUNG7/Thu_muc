@@ -464,9 +464,10 @@
 }
 .cmp-col-price {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: baseline;
-  gap: 8px;
+  gap: 3px 8px;
   margin-bottom: 4px;
 }
 .cmp-col-price b {
@@ -688,9 +689,18 @@
     height: 100px;
   }
   .cmp-col-name {
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .cmp-col-price {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
   }
   .cmp-col-price b {
-    font-size: 14px;
+    font-size: 13.5px;
+  }
+  .cmp-col-price del {
+    font-size: 11px;
   }
 }
