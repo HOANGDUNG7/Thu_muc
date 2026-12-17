@@ -11,11 +11,29 @@ import { EmptyState, Loading, Quantity } from '../components/ui/common.jsx';
 
 export const shippingFor = (subtotal, config) => (subtotal <= 0 ? 0 : subtotal >= config.freeShippingThreshold ? 0 : config.shippingFee);
 
+export function formatLineVariantMeta(line) {
+  const vName = String(line?.variantName || '').trim();
+  const cName = String(line?.colorName || '').trim();
+  const hasColor = cName && vName.toLowerCase().includes(cName.toLowerCase());
+  const parts = [];
+  if (vName) parts.push(vName);
+  if (cName && !hasColor) parts.push(cName);
+  if (line?.sku) parts.push(line.sku);
+  return parts.join(' · ');
+}
+
 export default function CartPage() {
   const { lines, loading, selectedIds, selectedLines, selectedSubtotal, setSelected, setQuantity, remove } = useCart();
   const { user } = useAuth();
   const { config } = useCatalog();
   const navigate = useNavigate();
+
+  React.useEffect(() => {
+    document.title = 'Giỏ hàng – Qubix';
+    return () => {
+      document.title = 'Qubix – Laptop và phụ kiện';
+    };
+  }, []);
 
   const buyable = lines.filter((l) => l.available);
   const allSelected = buyable.length > 0 && selectedIds.length === buyable.length;
@@ -49,7 +67,7 @@ export default function CartPage() {
               Tiếp tục mua sắm
             </Link>
             <span>/</span>
-            <span>Giỏ hàng của bạn</span>
+            <h1 style={{ margin: 0, fontSize: 'inherit', fontWeight: 600 }}>Giỏ hàng của bạn</h1>
           </div>
           {freeShippingThreshold > 0 && (
             <div className="ck-free-ship-pill">
@@ -111,9 +129,7 @@ export default function CartPage() {
                       {l.productName}
                     </Link>
                     <p className="ck-item-meta">
-                      {l.variantName}
-                      {l.colorName && l.colorName !== l.variantName ? ` · ${l.colorName}` : ''}
-                      {l.sku ? ` · ${l.sku}` : ''}
+                      {formatLineVariantMeta(l)}
                     </p>
                     {!l.available && <p className="error" style={{ marginTop: 4 }}>Phiên bản này đã hết hàng hoặc ngừng bán. Hãy xóa khỏi giỏ.</p>}
                     {l.available && l.stock <= 5 && <p className="warn-text" style={{ marginTop: 4 }}>Chỉ còn {l.stock} sản phẩm.</p>}

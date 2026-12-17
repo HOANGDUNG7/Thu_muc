@@ -170,6 +170,9 @@ public class AuthService {
     @Transactional
     public void forgotPassword(String emailRaw) {
         users.findByEmail(normalizeEmail(emailRaw)).filter(u -> !u.isLocked()).ifPresent(u -> {
+            if (u.getId() != null) {
+                resetTokens.deleteByUserIdAndUsedAtIsNull(u.getId());
+            }
             byte[] b = new byte[32];
             RANDOM.nextBytes(b);
             String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(b);

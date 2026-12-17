@@ -139,7 +139,7 @@ function RelatedCarousel({ items }) {
 
                 <div className="like-card-foot">
                   {p.brandName && <span className="like-brand-chip">{p.brandName}</span>}
-                  {p.ratingAvg > 0 && (
+                  {p.reviewCount > 0 && p.ratingAvg > 0 && (
                     <span className="like-rating-chip">
                       <i>★</i> {Number(p.ratingAvg).toFixed(1)}
                     </span>
@@ -222,6 +222,7 @@ export default function ProductDetail() {
   const { config } = useCatalog();
   const { data: product, loading, error, reload } = useAsync(() => api.catalog.product(slug), [slug]);
   const related = useAsync(async () => {
+    if (!product) return [];
     const base = await api.catalog.related(slug).catch(() => []);
     const list = Array.isArray(base) ? base : [];
     const groupSlug = product?.parentCategory?.slug || product?.category?.slug;
@@ -240,7 +241,7 @@ export default function ProductDetail() {
       return merged;
     }
     return list;
-  }, [slug, product?.category?.slug, product?.parentCategory?.slug]);
+  }, [slug, Boolean(product)]);
   const [selectedAttributeValues, setSelectedAttributeValues] = useState({});
   const [qty, setQty] = useState(1);
   const [imageIndex, setImageIndex] = useState(0);
@@ -438,17 +439,17 @@ export default function ProductDetail() {
           <span className="eyebrow-plain">{product.brand?.name || product.brandName} · {categoryDisplayName}</span>
           <h1>{displayTitle}</h1>
           <div className="product-detail-rating-bar">
-            <button type="button" className="product-rating-jump" onClick={() => jumpTo('product-reviews')}>
-              <StarRating value={(reviewStats?.totalReviews ? reviewStats.averageRating : product.ratingAvg) || 5} size={15} />
-              <strong>
-                {(reviewStats?.totalReviews ? reviewStats.averageRating : product.ratingAvg)
-                  ? Number(reviewStats?.averageRating ?? product.ratingAvg).toFixed(1)
-                  : 'Mới'}
-              </strong>
-              <span>
-                ({reviewStats?.totalReviews ?? product.reviewCount ?? 0} đánh giá)
-              </span>
-            </button>
+            {(() => {
+              const totalRev = reviewStats?.totalReviews ?? product.reviewCount ?? 0;
+              const avgRating = totalRev > 0 ? Number(reviewStats?.averageRating ?? product.ratingAvg ?? 0) : 0;
+              return (
+                <button type="button" className="product-rating-jump" onClick={() => jumpTo('product-reviews')}>
+                  <StarRating value={avgRating} size={15} />
+                  <strong>{totalRev > 0 ? avgRating.toFixed(1) : 'Chưa có đánh giá'}</strong>
+                  {totalRev > 0 && <span>({totalRev} đánh giá)</span>}
+                </button>
+              );
+            })()}
             {product.soldCount > 0 && (
               <>
                 <span className="sep">·</span>

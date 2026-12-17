@@ -9,8 +9,33 @@ import { useAuth } from './AuthContext.jsx';
 import { useToast } from './ToastContext.jsx';
 
 const GUEST_KEY = 'qubix.cart';
+const SELECTED_KEY = 'qubix.cart.selected';
 const CartCtx = createContext(null);
 export const useCart = () => useContext(CartCtx);
+
+function readPersistedSelection() {
+  try {
+    const raw = window.sessionStorage.getItem(SELECTED_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.snapshotIds) || !Array.isArray(parsed.selectedIds)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writePersistedSelection(snapshotIds, selectedIds) {
+  try {
+    if (!selectedIds || !Array.isArray(snapshotIds) || !snapshotIds.length) {
+      window.sessionStorage.removeItem(SELECTED_KEY);
+    } else {
+      window.sessionStorage.setItem(SELECTED_KEY, JSON.stringify({ snapshotIds, selectedIds }));
+    }
+  } catch {
+    /* bỏ qua */
+  }
+}
 
 const toStored = (lines) => lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity }));
 
@@ -31,9 +56,19 @@ export function CartProvider({ children }) {
   const toast = useToast();
   const [lines, setLines] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [selected, setSelected] = useState(null); // null = chọn tất cả dòng còn hàng
+  const [selectedState, setSelectedState] = useState(null); // null = chọn tất cả dòng còn hàng
   const busy = useRef(Promise.resolve());
   const linesRef = useRef([]);
+
+  const setSelected = useCallback((updater) => {
+    setSelectedState((prev) => {
+      const currentBuyableIds = (linesRef.current || []).filter((l) => l.available).map((l) => l.variantId);
+      const base = prev ?? currentBuyableIds;
+      const next = typeof updater === 'function' ? updater(base) : updater;
+      writePersistedSelection(currentBuyableIds, next);
+      return next;
+    });
+  }, []);
 
   const apply = useCallback(
     (res, { guest }) => {
@@ -54,6 +89,15 @@ export function CartProvider({ children }) {
       if (guest) writeJSON(GUEST_KEY, toStored(items));
       linesRef.current = items;
       setLines(items);
+      const buyableIds = items.filter((l) => l.available).map((l) => l.variantId);
+      const persisted = readPersistedSelection();
+      if (
+        persisted &&
+        buyableIds.length > 0 &&
+        buyableIds.every((id) => persisted.snapshotIds.includes(id))
+      ) {
+        setSelectedState(persisted.selectedIds.filter((id) => buyableIds.includes(id)));
+      }
     },
     [toast]
   );
@@ -83,7 +127,6 @@ export function CartProvider({ children }) {
           }
           if (live) apply(res, { guest: false });
         } else {
-          setSelected(null);
           const rawGuest = readJSON(GUEST_KEY, []);
           const guestItems = sanitizeGuestItems(rawGuest);
           if (!guestItems.length && Array.isArray(rawGuest) && rawGuest.length) removeKey(GUEST_KEY);
@@ -140,7 +183,13 @@ export function CartProvider({ children }) {
         return setQuantityImmediate(variantId, currentQty + quantity);
       });
       if (added) {
-        setSelected((prev) => (prev && !prev.includes(variantId) ? [...prev, variantId] : prev));
+        setSelectedState((prev) => {
+          if (!prev) return null;
+          const next = prev.includes(variantId) ? prev : [...prev, variantId];
+          const currentBuyableIds = (linesRef.current || []).filter((l) => l.available).map((l) => l.variantId);
+          writePersistedSelection(currentBuyableIds, next);
+          return next;
+        });
         toast(`Đã thêm ${name} vào giỏ`);
       }
       return added;
@@ -152,6 +201,8 @@ export function CartProvider({ children }) {
 
   const clearLocal = useCallback(() => {
     removeKey(GUEST_KEY);
+    writePersistedSelection(null, null);
+    setSelectedState(null);
     setLines([]);
   }, []);
 
@@ -168,7 +219,10 @@ export function CartProvider({ children }) {
   }, [user, apply]);
 
   const buyable = useMemo(() => lines.filter((l) => l.available), [lines]);
-  const selectedIds = useMemo(() => (selected ? selected.filter((id) => buyable.some((l) => l.variantId === id)) : buyable.map((l) => l.variantId)), [selected, buyable]);
+  const selectedIds = useMemo(
+    () => (selectedState ? selectedState.filter((id) => buyable.some((l) => l.variantId === id)) : buyable.map((l) => l.variantId)),
+    [selectedState, buyable]
+  );
   const selectedLines = useMemo(() => buyable.filter((l) => selectedIds.includes(l.variantId)), [buyable, selectedIds]);
 
   const value = useMemo(

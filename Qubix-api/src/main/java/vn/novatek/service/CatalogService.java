@@ -55,10 +55,15 @@ public class CatalogService {
     }
 
     public List<BrandItem> brands(String category) {
+        Map<Long, Long> counts = new LinkedHashMap<>();
+        for (Object[] row : products.countVisibleByBrand(CatalogStatus.ACTIVE, blankToNull(category))) {
+            if (row != null && row.length >= 2 && row[0] instanceof Number id && row[1] instanceof Number cnt) {
+                counts.put(id.longValue(), cnt.longValue());
+            }
+        }
         List<BrandItem> out = new ArrayList<>();
         for (Brand b : brands.findByStatusOrderByNameAsc(CatalogStatus.ACTIVE)) {
-            long n = products.count(ProductSpecs.storefront(null, blankToNull(category), List.of(b.getSlug()),
-                    null, null, false, false));
+            long n = counts.getOrDefault(b.getId(), 0L);
             if (n > 0) out.add(new BrandItem(b.getId(), b.getName(), b.getSlug(), n, b.getLogoUrl()));
         }
         return out;
@@ -213,7 +218,9 @@ public class CatalogService {
                     || normKey.contains("card do hoa")
                     || normKey.contains("man hinh")
                     || normKey.contains("dpi")
-                    || normKey.contains("cam bien");
+                    || normKey.contains("cam bien")
+                    || normKey.contains("khoang cach")
+                    || normKey.contains("do dai day");
             case "mouse" -> normKey.contains("cpu")
                     || normKey.contains("ram")
                     || normKey.contains("o cung")
@@ -259,9 +266,14 @@ public class CatalogService {
             if (m.find()) return m.group(1) + m.group(2).toUpperCase(java.util.Locale.ROOT);
         }
         if (normKey.contains("cpu") || normKey.contains("vi xu ly") || normKey.contains("chip")) {
-            var m = java.util.regex.Pattern.compile("(?i)\\b(Core\\s+Ultra\\s+[579]|Core\\s+i[3579]|Ryzen\\s+[3579]|Apple\\s+M\\d+(?:\\s+(?:Pro|Max|Ultra))?)\\b")
+            var m = java.util.regex.Pattern.compile("(?i)\\b(Core\\s+Ultra\\s+[579]|Core\\s+i[3579]|Core\\s+[3579]|Ryzen\\s+(?:AI\\s+)?[3579]|Apple\\s+M\\d+(?:\\s+(?:Pro|Max|Ultra))?)\\b")
                     .matcher(collapsed);
             if (m.find()) return m.group(1).replaceAll("\\s+", " ");
+        }
+        if (collapsed.length() > 52) {
+            int cut = collapsed.indexOf(',');
+            if (cut > 4 && cut <= 52) return collapsed.substring(0, cut).trim();
+            return collapsed.substring(0, 49).trim() + "…";
         }
         return collapsed;
     }

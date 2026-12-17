@@ -148,7 +148,13 @@ export default function Hero({ slides = HERO_SLIDES }) {
           >
             {s.imageUrl ? (
               <Link to={s.to} className="hero-art hero-art-link" draggable={false} tabIndex={i === active ? 0 : -1} aria-label={s.title}>
-                <img src={s.imageUrl} alt={s.title} draggable={false} />
+                <img
+                  src={s.imageUrl}
+                  alt={s.title}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding={i === 0 ? 'sync' : 'async'}
+                  draggable={false}
+                />
               </Link>
             ) : (
               <>

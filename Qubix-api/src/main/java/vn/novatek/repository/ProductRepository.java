@@ -34,4 +34,19 @@ public interface ProductRepository extends JpaRepository<Product, Long>, JpaSpec
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select p from Product p where p.id = :id")
     Optional<Product> findByIdForUpdate(@Param("id") Long id);
+
+    /** Đếm số sản phẩm đang hiển thị theo từng thương hiệu trong 1 truy vấn GROUP BY (tránh N+1 tại /api/brands). */
+    @Query("""
+            select p.brand.id, count(p)
+            from Product p
+            join p.category c
+            left join c.parent parent
+            where p.status = :active
+              and p.minPrice is not null
+              and c.status = :active
+              and (parent is null or parent.status = :active)
+              and (:category is null or c.slug = :category or parent.slug = :category)
+            group by p.brand.id
+            """)
+    List<Object[]> countVisibleByBrand(@Param("active") CatalogStatus active, @Param("category") String category);
 }

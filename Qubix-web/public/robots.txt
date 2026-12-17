@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /tai-khoan
+Disallow: /thanh-toan
+
+Sitemap: https://qubix-shop.vercel.app/sitemap.xml

@@ -28,6 +28,8 @@ export function rootCategoryOf(product) {
   return product?.parentCategorySlug || product?.parentCategory?.slug || product?.categorySlug || product?.category?.slug || '';
 }
 
+const isCompactViewport = () => typeof window !== 'undefined' && window.innerWidth <= 760;
+
 export function CompareProvider({ children }) {
   const { find } = useCatalog();
   const toast = useToast();
@@ -41,7 +43,7 @@ export function CompareProvider({ children }) {
       items: saved.items.slice(0, MAX_COMPARE),
     };
   });
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => isCompactViewport());
   const [switchPrompt, setSwitchPrompt] = useState(null);
   const [pickerState, setPickerState] = useState({ open: false, replaceSlug: null, onPicked: null });
 
@@ -123,7 +125,7 @@ export function CompareProvider({ children }) {
         toast?.(`Chỉ so sánh tối đa ${MAX_COMPARE} sản phẩm cùng lúc.`, 'error');
         return;
       }
-      setCollapsed(false);
+      if (!isCompactViewport()) setCollapsed(false);
       setState((prev) => ({
         categorySlug: prev.categorySlug || nextRoot || null,
         categoryName: prev.categoryName || nextLabel,
@@ -137,7 +139,7 @@ export function CompareProvider({ children }) {
   const confirmSwitchCategory = useCallback(() => {
     if (!switchPrompt) return;
     const { product, nextRoot, nextName } = switchPrompt;
-    setCollapsed(false);
+    if (!isCompactViewport()) setCollapsed(false);
     setState({
       categorySlug: nextRoot || null,
       categoryName: nextName,

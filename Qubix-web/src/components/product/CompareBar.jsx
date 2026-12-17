@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { api } from '../../api/index.js';
 import { money } from '../../lib/format.js';
 import { useCompare } from '../../context/CompareContext.jsx';
+import { useUI } from '../../context/UIContext.jsx';
 import ProductArt from '../art/ProductArt.jsx';
 import '../../styles/compare.css';
 
@@ -89,6 +90,7 @@ function QuickPickerModal({ categorySlug, categoryName, excludeSlugs, onSelect, 
 
 export default function CompareBar() {
   const compare = useCompare();
+  const ui = useUI();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -113,7 +115,13 @@ export default function CompareBar() {
     maxItems,
   } = compare;
 
-  const onComparePage = pathname === '/so-sanh';
+  const hideFloatingBar =
+    Boolean(ui?.panel) ||
+    pathname === '/so-sanh' ||
+    pathname === '/gio-hang' ||
+    pathname === '/thanh-toan' ||
+    pathname.startsWith('/thanh-toan/') ||
+    pathname.startsWith('/dat-hang-thanh-cong');
   const slots = Array.from({ length: maxItems }, (_, i) => items[i] || null);
 
   const handlePicked = (product) => {
@@ -166,8 +174,8 @@ export default function CompareBar() {
         />
       )}
 
-      {/* Thanh so sánh nổi dưới đáy màn hình (ẩn trên chính trang /so-sanh) */}
-      {!onComparePage && items.length > 0 && (
+      {/* Thanh so sánh nổi dưới đáy màn hình (ẩn trên trang so sánh, giỏ hàng, thanh toán hoặc khi mở Drawer) */}
+      {!hideFloatingBar && items.length > 0 && (
         collapsed ? (
           <button
             type="button"

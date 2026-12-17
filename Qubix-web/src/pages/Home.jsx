@@ -512,5 +512,11 @@ export default function Home() {
       ? <React.Fragment key={module.key}>{moduleContent(module.key)}</React.Fragment>
       : <div key={module.key} className="home">{moduleContent(module.key)}</div>);
 
-  return <main className="home-layout-main">{renderZone('CONTENT_TOP')}{renderZone('CONTENT_BOTTOM')}</main>;
+  return (
+    <main className="home-layout-main">
+      <h1 className="sr-only">Qubix – Hệ thống bán lẻ Laptop, Bàn phím cơ, Chuột và Phụ kiện chính hãng</h1>
+      {renderZone('CONTENT_TOP')}
+      {renderZone('CONTENT_BOTTOM')}
+    </main>
+  );
 }

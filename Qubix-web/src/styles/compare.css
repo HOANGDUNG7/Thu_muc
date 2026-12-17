@@ -3,7 +3,7 @@
   position: fixed;
   left: 20px;
   bottom: 20px;
-  z-index: 900;
+  z-index: 40;
   background: #111827;
   color: #fff;
   border: none;
@@ -24,7 +24,7 @@
   bottom: 14px;
   transform: translateX(-50%);
   width: min(1060px, calc(100vw - 24px));
-  z-index: 900;
+  z-index: 40;
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -379,10 +379,12 @@
   padding: 36px 20px;
 }
 .cmp-table-wrap {
+  max-width: 100%;
   background: #fff;
   border-radius: 16px;
   border: 1px solid #e2e8f0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
 }
 .cmp-table {
@@ -554,29 +556,37 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 10px 0 8px;
+  gap: 8px 10px;
+  margin: 10px 0 12px;
 }
 .facet-bar-label {
   font-size: 12px;
   font-weight: 600;
   color: #64748b;
   white-space: nowrap;
+  margin-right: 2px;
 }
 .facet-select {
   width: auto !important;
   min-width: 0;
-  max-width: 195px;
-  flex: 0 0 auto;
+  max-width: min(210px, 100%);
+  flex: 0 1 auto;
   height: 34px;
-  padding: 0 28px 0 12px;
+  line-height: 32px;
+  padding: 0 30px 0 12px;
   border-radius: 999px;
   border: 1px solid #e2e8f0;
   background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  -webkit-appearance: none;
+  appearance: none;
   font-size: 12.5px;
   font-weight: 500;
   color: #334155;
   cursor: pointer;
+  text-overflow: ellipsis;
 }
 .facet-select:hover {
   border-color: #cbd5e1;
@@ -647,5 +657,40 @@
   }
   .cmp-slots {
     grid-template-columns: 1fr;
+  }
+  .cmp-container {
+    padding: 0 12px;
+  }
+  .cmp-page-head h1 {
+    font-size: 21px;
+  }
+  .cmp-table {
+    min-width: 520px;
+  }
+  .cmp-label-col,
+  .cmp-spec-name {
+    width: 112px;
+    padding: 10px 8px;
+    font-size: 12px;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #f8fafc !important;
+    box-shadow: 1px 0 0 #e2e8f0;
+  }
+  .cmp-sticky-row th.cmp-label-col {
+    z-index: 6;
+  }
+  .cmp-sticky-row th {
+    padding: 12px 10px;
+  }
+  .cmp-col-photo {
+    height: 100px;
+  }
+  .cmp-col-name {
+    font-size: 13px;
+  }
+  .cmp-col-price b {
+    font-size: 14px;
   }
 }

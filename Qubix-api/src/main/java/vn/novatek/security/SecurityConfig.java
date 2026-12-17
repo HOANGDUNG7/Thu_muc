@@ -29,7 +29,10 @@ public class SecurityConfig {
     }
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http, JwtAuthFilter jwtFilter, SecurityErrors errors) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http,
+                                    PublicWriteRateLimitFilter rateLimitFilter,
+                                    JwtAuthFilter jwtFilter,
+                                    SecurityErrors errors) throws Exception {
         http
             .csrf(AbstractHttpConfigurer::disable)
             .cors(c -> c.configurationSource(corsSource()))
@@ -48,6 +51,7 @@ public class SecurityConfig {
                         "UNAUTHORIZED", "Vui lòng đăng nhập để tiếp tục."))
                 .accessDeniedHandler((req, res, ex) -> errors.write(res, HttpStatus.FORBIDDEN,
                         "FORBIDDEN", "Bạn không có quyền thực hiện thao tác này.")))
+            .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }

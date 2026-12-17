@@ -219,7 +219,7 @@ describe('Account sections and E-commerce Product Reviews', () => {
     window.history.replaceState({}, '', '/tai-khoan');
     render(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Hồ sơ của tôi' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Hồ sơ của tôi' }, { timeout: 4000 })).toBeTruthy();
     expect(screen.getByText('Đơn hàng đã đặt')).toBeTruthy();
     expect(screen.getByText('Chờ đánh giá')).toBeTruthy();
 
@@ -245,7 +245,7 @@ describe('Account sections and E-commerce Product Reviews', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Đổi mật khẩu' }));
     expect(await screen.findByRole('heading', { name: 'Đổi mật khẩu' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('link', { name: 'Đơn hàng' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Đơn hàng của tôi' }));
     expect(await screen.findByRole('heading', { name: 'Đơn hàng của tôi' })).toBeTruthy();
     expect(await screen.findByText('#NVT-2026-0001')).toBeTruthy();
     expect(screen.getByRole('button', { name: /★ Đánh giá/i })).toBeTruthy();

@@ -3,10 +3,10 @@ export const SITE = {
   name: 'Qubix',
   tagline: 'Laptop, bàn phím, chuột và phụ kiện',
   contact: {
-    hotline: '1900 636 888',
-    email: 'cskh@qubix.vn',
+    hotline: '0962 353 211',
+    email: 'cskh@qubix.com',
     hours: 'Thứ Hai đến Thứ Bảy, 8:30–20:30',
-    address: 'TP. Hồ Chí Minh, Việt Nam',
+    address: '211 Hoàng Mai, Hà Nội',
   },
 };
 

@@ -1,5 +1,5 @@
-const OPTIMIZE_THRESHOLD_BYTES = 4 * 1024 * 1024; // 4 MB
-const MAX_DIMENSION = 3840; // Giữ độ nét 4K cho banner & ảnh sản phẩm
+const OPTIMIZE_THRESHOLD_BYTES = 200 * 1024; // 200 KB
+const MAX_DIMENSION = 1920; // Full HD sắc nét cho banner & ảnh sản phẩm, tối ưu LCP
 
 /**
  * Tự động tối ưu ảnh nặng (> 4 MB) hoặc định dạng đặc biệt sang WebP chất lượng cao (0.92).

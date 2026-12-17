@@ -27,16 +27,24 @@ export function Login() {
   const [sp] = useSearchParams();
   const redirect = safeRedirect(sp.get('redirect'));
   const [form, setForm] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
   if (user) return <Navigate to={redirect} />;
   const submit = async (e) => {
     e.preventDefault();
-    setBusy(true);
+    const next = {};
+    const trimmedEmail = form.email.trim();
+    if (!trimmedEmail) next.email = 'Vui lòng nhập email.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) next.email = 'Email chưa đúng định dạng.';
+    if (!form.password) next.password = 'Vui lòng nhập mật khẩu.';
+    setErrors(next);
     setError('');
+    if (Object.keys(next).length) return;
+    setBusy(true);
     try {
-      await login(form);
+      await login({ email: trimmedEmail, password: form.password });
       navigate(redirect, { replace: true });
     } catch (err) {
       setError(err.message);
@@ -48,10 +56,10 @@ export function Login() {
     <Card title="Đăng nhập" subtitle="Đăng nhập để thanh toán và theo dõi đơn hàng.">
       <form onSubmit={submit} noValidate>
         {error && <p className="notice error-notice" role="alert">{error}</p>}
-        <Field label="Email" htmlFor="l-email">
+        <Field label="Email" htmlFor="l-email" error={errors.email}>
           <input id="l-email" type="email" autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         </Field>
-        <Field label="Mật khẩu" htmlFor="l-pass">
+        <Field label="Mật khẩu" htmlFor="l-pass" error={errors.password}>
           <input id="l-pass" type="password" autoComplete="current-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
         </Field>
         <button type="submit" className="primary block" disabled={busy}>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</button>
@@ -117,15 +125,26 @@ export function Register() {
 
 export function ForgotPassword() {
   const [email, setEmail] = useState('');
+  const [fieldError, setFieldError] = useState('');
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const submit = async (e) => {
     e.preventDefault();
+    const trimmed = email.trim();
+    if (!trimmed) {
+      setFieldError('Vui lòng nhập email.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
+      setFieldError('Email chưa đúng định dạng.');
+      return;
+    }
+    setFieldError('');
     setBusy(true);
     setError('');
     try {
-      setResult(await api.auth.forgotPassword(email.trim()));
+      setResult(await api.auth.forgotPassword(trimmed));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -142,7 +161,7 @@ export function ForgotPassword() {
       ) : (
         <form onSubmit={submit} noValidate>
           {error && <p className="notice error-notice" role="alert">{error}</p>}
-          <Field label="Email" htmlFor="f-email"><input id="f-email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></Field>
+          <Field label="Email" htmlFor="f-email" error={fieldError}><input id="f-email" type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); if (fieldError) setFieldError(''); }} /></Field>
           <button type="submit" className="primary block" disabled={busy || !email.trim()}>{busy ? 'Đang gửi…' : 'Gửi liên kết'}</button>
         </form>
       )}

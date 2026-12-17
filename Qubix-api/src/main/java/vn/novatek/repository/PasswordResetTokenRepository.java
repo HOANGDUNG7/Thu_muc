@@ -6,4 +6,6 @@ import vn.novatek.entity.PasswordResetToken;
 
 public interface PasswordResetTokenRepository extends JpaRepository<PasswordResetToken, Long> {
     Optional<PasswordResetToken> findByTokenHash(String tokenHash);
+
+    void deleteByUserIdAndUsedAtIsNull(Long userId);
 }

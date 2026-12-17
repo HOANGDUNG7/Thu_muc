@@ -44,7 +44,11 @@ public class BrandAdminService {
     public BrandAdmin update(Long id, BrandRequest r) {
         Brand b = find(id);
         checkName(r.name(), id);
+        boolean nameChanged = b.getName() == null || !b.getName().equalsIgnoreCase(r.name().trim());
         fill(b, r);
+        if (nameChanged || b.getSlug() == null || b.getSlug().isBlank()) {
+            b.setSlug(uniqueSlug(r.name(), id));
+        }
         return toAdmin(b);
     }
 

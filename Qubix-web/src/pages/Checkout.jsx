@@ -12,7 +12,7 @@ import ProductArt from '../components/art/ProductArt.jsx';
 import Icon from '../components/ui/Icon.jsx';
 import { EmptyState, Field, Loading } from '../components/ui/common.jsx';
 import { AddressForm, CheckoutAddressSelector, EMPTY_ADDRESS } from '../components/address/AddressBook.jsx';
-import { shippingFor } from './Cart.jsx';
+import { formatLineVariantMeta, shippingFor } from './Cart.jsx';
 
 export { AddressForm };
 
@@ -284,8 +284,7 @@ export default function Checkout() {
                     <div className="ck-item-info">
                       <strong style={{ display: 'block', fontSize: '14px', color: '#111827' }}>{l.productName}</strong>
                       <p className="ck-item-meta">
-                        {l.variantName}
-                        {l.colorName && l.colorName !== l.variantName ? ` · ${l.colorName}` : ''}
+                        {formatLineVariantMeta({ variantName: l.variantName, colorName: l.colorName })}
                       </p>
                     </div>
                     <span className="ck-product-qty">Số lượng: <b>{l.quantity}</b></span>

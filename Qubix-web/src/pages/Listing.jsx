@@ -214,6 +214,19 @@ export default function Listing({ category = null }) {
     });
   });
 
+  const headingTitle = category
+    ? category.name
+    : q
+      ? `Kết quả tìm kiếm cho “${q}”`
+      : 'Tất cả sản phẩm';
+
+  React.useEffect(() => {
+    document.title = `${headingTitle} – Qubix`;
+    return () => {
+      document.title = 'Qubix – Laptop và phụ kiện';
+    };
+  }, [headingTitle]);
+
   return (
     <div className="listing-page">
       <Breadcrumbs items={crumbs} />
@@ -243,6 +256,9 @@ export default function Listing({ category = null }) {
         </aside>
 
         <section className="listing-content">
+          <div className="listing-heading-row">
+            <h1 className="listing-main-title">{headingTitle}</h1>
+          </div>
           {/* Compact Single-Row Filter & Sort Bar */}
           <div className="pro-filter-bar">
             <button type="button" className="filter-toggle" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>

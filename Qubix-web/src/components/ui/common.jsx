@@ -54,10 +54,10 @@ export function Loading({ label = 'Đang tải…' }) {
   );
 }
 
-export function EmptyState({ title, children, action }) {
+export function EmptyState({ title, children, action, headingAs: Heading = 'h2' }) {
   return (
     <div className="empty-state">
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       {children && <p>{children}</p>}
       {action}
     </div>
@@ -65,15 +65,29 @@ export function EmptyState({ title, children, action }) {
 }
 
 export function ErrorState({ error, onRetry }) {
+  const is404 = error?.status === 404;
   return (
     <div className="empty-state" role="alert">
-      <h2>{error?.status === 404 ? 'Không tìm thấy nội dung' : 'Chưa tải được dữ liệu'}</h2>
+      <h1>{is404 ? 'Không tìm thấy nội dung' : 'Chưa tải được dữ liệu'}</h1>
       <p>{error?.message || 'Đã có lỗi xảy ra.'}</p>
-      {onRetry && (
-        <button type="button" className="primary" onClick={onRetry}>
-          Thử lại
-        </button>
-      )}
+      <div className="btn-row center">
+        {is404 ? (
+          <>
+            <Link className="primary" to="/san-pham">
+              Khám phá sản phẩm
+            </Link>
+            <Link className="secondary" to="/">
+              Về trang chủ
+            </Link>
+          </>
+        ) : (
+          onRetry && (
+            <button type="button" className="primary" onClick={onRetry}>
+              Thử lại
+            </button>
+          )
+        )}
+      </div>
     </div>
   );
 }

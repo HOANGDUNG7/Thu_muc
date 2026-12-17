@@ -5,8 +5,24 @@ export const kindOf = (categorySlug) => KIND_BY_CATEGORY[categorySlug] || null;
 
 // Hiển thị ảnh thật nếu có; khi chưa có ảnh thì hiển thị khung placeholder tối giản, chuyên nghiệp.
 export default function ProductArt({ imageUrl, color = '#e5e7eb', alt = '', className = '' }) {
-  if (imageUrl) {
-    return <img className={`art art-photo ${className}`} src={imageUrl} alt={alt} loading="lazy" />;
+  const [failed, setFailed] = React.useState(false);
+  const cleanUrl = typeof imageUrl === 'string' ? imageUrl.trim() : '';
+
+  React.useEffect(() => {
+    setFailed(false);
+  }, [cleanUrl]);
+
+  if (cleanUrl && !failed) {
+    return (
+      <img
+        className={`art art-photo ${className}`}
+        src={cleanUrl}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    );
   }
   const hasSwatch = color && color !== '#2b2d32' && color !== '#e5e7eb';
   return (
