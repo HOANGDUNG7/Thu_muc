@@ -5,15 +5,25 @@ import Panels from './Panels.jsx';
 import CompareBar from '../product/CompareBar.jsx';
 import Icon from '../ui/Icon.jsx';
 import { useCompare } from '../../context/CompareContext.jsx';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
 export default function Layout({ children }) {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  const navType = useNavigationType();
   const compare = useCompare();
   const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/');
   const compareBarOpen = !isAdmin && pathname !== '/so-sanh' && (compare?.items?.length || 0) > 0 && !compare?.collapsed;
   const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    if (hash || navType === 'POP') return;
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    if (typeof window.scrollTo === 'function' && !/jsdom/i.test(window.navigator?.userAgent || '')) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    }
+  }, [pathname, hash, navType]);
 
   useEffect(() => {
     const onScroll = () => {
