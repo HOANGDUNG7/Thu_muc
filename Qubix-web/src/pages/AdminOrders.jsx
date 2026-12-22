@@ -214,6 +214,11 @@ export default function Orders() {
 
   const applyFilter = (e) => {
     e?.preventDefault();
+    if (draftFilter.from && draftFilter.to && draftFilter.from > draftFilter.to) {
+      action.setError('Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.');
+      return;
+    }
+    action.setError('');
     setPage(1);
     setAppliedFilter({ ...draftFilter });
   };

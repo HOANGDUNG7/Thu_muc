@@ -8,6 +8,7 @@ import { Feedback } from './AdminShared.jsx';
 import { EMPTY_PRODUCT, flattenCategories, parseSpecsText, previewSlug, STATUS_LABEL, toVariantPayload } from './adminProductUtils.js';
 import {
   detectCategoryMismatch,
+  hasColorKeywordInName,
   resolveCategoryGroup,
   validateVariantFields,
 } from '../lib/catalogStandards.js';
@@ -265,6 +266,22 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
     setError('');
     setMessage('');
 
+    if (!draft.name.trim()) {
+      setActiveTab('general');
+      setError('Vui lòng nhập tên sản phẩm.');
+      return;
+    }
+    if (!draft.categoryId) {
+      setActiveTab('general');
+      setError('Vui lòng chọn danh mục sản phẩm.');
+      return;
+    }
+    if (!draft.brandId) {
+      setActiveTab('general');
+      setError('Vui lòng chọn thương hiệu sản phẩm.');
+      return;
+    }
+
     if (dirtyVariantValidationErrors.length > 0) {
       const firstErr = dirtyVariantValidationErrors[0];
       setError(`Không thể lưu phiên bản${firstErr.sku ? ` ${firstErr.sku}` : ''}: ${firstErr.message}`);
@@ -454,7 +471,6 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
             onClick={onClose}
             disabled={busy}
             title="Quay lại danh sách"
-            aria-label="Đóng cửa sổ"
           >
             <Icon name="reply" size={15} />
             <span>Quay lại</span>
@@ -495,7 +511,7 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
             ))}
           </div>
 
-          <form id="admin-product-form" className="oc-form-horizontal" onSubmit={saveProduct}>
+          <form id="admin-product-form" className="oc-form-horizontal" onSubmit={saveProduct} noValidate>
             {/* TAB 1: CHUNG */}
             <div className={`oc-tab-pane ${activeTab === 'general' ? 'active' : ''}`}>
               <fieldset className="oc-fieldset">
@@ -509,6 +525,11 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
                     value={draft.name}
                     onChange={(e) => setDraft({ ...draft, name: e.target.value })}
                   />
+                  {activeTab === 'general' && (product?.variants?.length || 0) >= 2 && hasColorKeywordInName(draft.name) && (
+                    <p className="admin-soft-warning">
+                      Lưu ý đặt tên: Sản phẩm có nhiều phiên bản nhưng tên chính vẫn chứa từ khóa màu sắc. Hãy để tên sản phẩm trung tính và đặt màu ở từng phiên bản SKU.
+                    </p>
+                  )}
                 </Field>
                 <Field label="Slug (đường dẫn)" htmlFor="product-slug">
                   {product ? (

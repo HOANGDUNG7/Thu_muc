@@ -1,6 +1,8 @@
 package vn.novatek.service;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,7 +30,16 @@ public class BrandAdminService {
         String n = Texts.normalize(q);
         List<Brand> found = n.isEmpty() ? brands.findAll(org.springframework.data.domain.Sort.by("name"))
                 : brands.findByNameSearchContainingOrderByNameAsc(n);
-        return found.stream().map(this::toAdmin).toList();
+        if (found.isEmpty()) return List.of();
+        Map<Long, Long> counts = new HashMap<>();
+        for (Object[] row : products.countAllByBrand()) {
+            if (row[0] != null) {
+                counts.put(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
+            }
+        }
+        return found.stream()
+                .map(b -> mapper.toBrandAdmin(b).withCount(counts.getOrDefault(b.getId(), 0L)))
+                .toList();
     }
 
     @Transactional

@@ -109,7 +109,6 @@ function ReportRevenueChart({ points }) {
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label="Biểu đồ doanh thu theo kỳ lọc"
-        preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id="qrepBarGrad" x1="0" y1="0" x2="0" y2="1">
@@ -277,6 +276,10 @@ export default function Reports() {
 
   const applyFilter = (e) => {
     e?.preventDefault();
+    if (dateFilters && draftFilter.from && draftFilter.to && draftFilter.from > draftFilter.to) {
+      toast('Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.', 'error');
+      return;
+    }
     setPage(1);
     setAppliedFilter({ ...draftFilter });
   };
@@ -308,6 +311,12 @@ export default function Reports() {
 
   const handleExportExcel = async () => {
     if (!api.admin?.exportReportExcel || exporting) return;
+    const exportFrom = dateFilters ? (draftFilter.from || appliedFilter.from) : undefined;
+    const exportTo = dateFilters ? (draftFilter.to || appliedFilter.to) : undefined;
+    if (dateFilters && exportFrom && exportTo && exportFrom > exportTo) {
+      toast('Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.', 'error');
+      return;
+    }
     setExporting(true);
     try {
       const filename = await api.admin.exportReportExcel({

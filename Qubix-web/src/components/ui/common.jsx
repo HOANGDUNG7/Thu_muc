@@ -66,12 +66,23 @@ export function EmptyState({ title, children, action, headingAs: Heading = 'h2' 
 
 export function ErrorState({ error, onRetry }) {
   const is404 = error?.status === 404;
+  const isAdmin =
+    typeof window !== 'undefined' &&
+    (window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/'));
+  const fieldDetails = error?.fieldErrors
+    ? [...new Set(Object.values(error.fieldErrors).filter(Boolean))]
+    : [];
+  const detailMessage = fieldDetails.length
+    ? fieldDetails.join(' ')
+    : error?.message || 'Đã có lỗi xảy ra.';
+  const Heading = isAdmin ? 'h2' : 'h1';
+
   return (
     <div className="empty-state" role="alert">
-      <h1>{is404 ? 'Không tìm thấy nội dung' : 'Chưa tải được dữ liệu'}</h1>
-      <p>{error?.message || 'Đã có lỗi xảy ra.'}</p>
+      <Heading>{is404 ? 'Không tìm thấy nội dung' : 'Chưa tải được dữ liệu'}</Heading>
+      <p>{detailMessage}</p>
       <div className="btn-row center">
-        {is404 ? (
+        {is404 && !isAdmin ? (
           <>
             <Link className="primary" to="/san-pham">
               Khám phá sản phẩm

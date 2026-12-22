@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { useAsync } from '../lib/useAsync.js';
+import { prepareUploadImage } from '../lib/imageUpload.js';
 import { useCatalog } from '../context/CatalogContext.jsx';
 import { ErrorState, Field, Loading } from '../components/ui/common.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -94,12 +95,18 @@ export default function Settings() {
   const uploadLogo = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    if (file.size > 20 * 1024 * 1024) {
+      action.setError('Logo vượt quá 20 MB. Vui lòng chọn ảnh nhỏ hơn.');
+      e.target.value = '';
+      return;
+    }
     setLogoBusy(true);
     action.setError('');
     action.setSuccess('');
     try {
+      const optimized = await prepareUploadImage(file);
       const body = new FormData();
-      body.append('file', file);
+      body.append('file', optimized);
       const updated = await api.admin.uploadStoreLogo(body);
       setForm((cur) => ({ ...cur, logoUrl: updated?.logoUrl || '' }));
       action.setSuccess('Đã cập nhật logo cửa hàng.');

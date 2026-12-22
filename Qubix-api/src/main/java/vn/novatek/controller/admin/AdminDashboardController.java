@@ -1,6 +1,7 @@
 package vn.novatek.controller.admin;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -80,7 +81,7 @@ public class AdminDashboardController {
             @RequestParam(required = false) String state) {
         byte[] bytes = reportExport.export(type, from, to, categoryId, brandId, paymentMethod, status, group, state);
         String safeType = type.replaceAll("[^a-zA-Z0-9_-]", "");
-        String filename = "qubix-bao-cao-" + safeType + "-" + LocalDate.now() + ".xlsx";
+        String filename = "qubix-bao-cao-" + safeType + "-" + LocalDate.now(ZoneId.of("Asia/Ho_Chi_Minh")) + ".xlsx";
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
                 .contentType(MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"))

@@ -62,19 +62,38 @@ const STOCK_LABEL = { OK: 'Còn hàng', LOW: 'Sắp hết', OUT: 'Hết hàng', 
 function ProductLogin() {
   const { login } = useAuth();
   const [form, setForm] = useState({ email: '', password: '' });
+  const [fieldErrors, setFieldErrors] = useState({});
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  useEffect(() => {
+    document.title = 'Đăng nhập quản trị — Qubix';
+  }, []);
+
   const submit = async (event) => {
     event.preventDefault();
+    const nextErrors = {};
+    const trimmedEmail = form.email.trim();
+    if (!trimmedEmail) {
+      nextErrors.email = 'Vui lòng nhập email quản trị.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      nextErrors.email = 'Email chưa đúng định dạng (ví dụ: admin@qubix.com).';
+    }
+    if (!form.password) {
+      nextErrors.password = 'Vui lòng nhập mật khẩu.';
+    }
+    setFieldErrors(nextErrors);
     setError('');
+    if (Object.keys(nextErrors).length > 0) return;
+
     setBusy(true);
     try {
-      const user = await login(form);
+      const user = await login({ email: trimmedEmail, password: form.password });
       if (user.role !== 'ADMIN') {
         setError('Tài khoản này không có quyền quản trị. Hãy đăng nhập bằng tài khoản ADMIN.');
       }
     } catch (err) {
+      setFieldErrors(err.fieldErrors || {});
       setError(err.message || 'Không thể đăng nhập.');
     } finally {
       setBusy(false);
@@ -83,7 +102,7 @@ function ProductLogin() {
 
   return (
     <main className="admin-login-wrap">
-      <form className="admin-login" onSubmit={submit}>
+      <form className="admin-login" onSubmit={submit} noValidate>
         <Link to="/" className="admin-back-link">
           <Icon name="arrowRight" size={14} style={{ transform: 'rotate(180deg)' }} /> Về cửa hàng
         </Link>
@@ -96,18 +115,21 @@ function ProductLogin() {
         </div>
         <p className="admin-muted">Hệ thống điều hành thương mại điện tử, kho vận và dữ liệu khách hàng Qubix.</p>
         {error && <div className="admin-alert" role="alert">{error}</div>}
-        <Field label="Email quản trị" htmlFor="admin-email">
+        <Field label="Email quản trị" htmlFor="admin-email" error={fieldErrors.email}>
           <input
             id="admin-email"
             type="email"
             autoComplete="username"
-            placeholder="admin@qubix.vn"
+            placeholder="admin@qubix.com"
             required
             value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, email: e.target.value });
+              if (fieldErrors.email) setFieldErrors((cur) => ({ ...cur, email: '' }));
+            }}
           />
         </Field>
-        <Field label="Mật khẩu" htmlFor="admin-password">
+        <Field label="Mật khẩu" htmlFor="admin-password" error={fieldErrors.password}>
           <input
             id="admin-password"
             type="password"
@@ -115,7 +137,10 @@ function ProductLogin() {
             placeholder="••••••••"
             required
             value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
+            onChange={(e) => {
+              setForm({ ...form, password: e.target.value });
+              if (fieldErrors.password) setFieldErrors((cur) => ({ ...cur, password: '' }));
+            }}
           />
         </Field>
         <button className="primary admin-full-button" disabled={busy}>
@@ -164,6 +189,11 @@ export function AdminShell({ user, logout, currentView, onViewChange, children }
   };
 
   const userInitial = user?.fullName ? user.fullName.charAt(0).toUpperCase() : 'A';
+
+  useEffect(() => {
+    const title = SECTION_TITLES[currentView] || 'Quản trị';
+    document.title = `${title} — Quản trị Qubix`;
+  }, [currentView]);
 
   return (
     <div className="admin-shell">
@@ -347,7 +377,7 @@ function AdminForcePasswordChange() {
     <main className="admin-login-wrap">
       <form className="admin-login" onSubmit={submit} noValidate>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginTop: '8px' }}>
-          <span className="admin-brand-mark">N</span>
+          <img src="/qubix-logo.png" alt="" className="admin-brand-logo-mark" />
           <div>
             <p className="admin-eyebrow" style={{ fontSize: '11px', margin: 0 }}>BẢO MẬT QUẢN TRỊ</p>
             <h1 style={{ fontSize: '20px', margin: 0 }}>Đổi mật khẩu lần đầu</h1>
@@ -496,18 +526,18 @@ function AdminDashboard() {
   if (view !== 'products') {
     return (
       <AdminShell user={user} logout={logout} currentView={view} onViewChange={setView}>
-        <section className="admin-content">
+        <main className="admin-content">
           <Suspense fallback={<Loading label="Đang tải mục quản trị…" />}>
             <AdminSectionView section={view} onNavigate={setView} />
           </Suspense>
-        </section>
+        </main>
       </AdminShell>
     );
   }
 
   return (
     <AdminShell user={user} logout={logout} currentView={view} onViewChange={setView}>
-      <section className="admin-content" id="admin-products">
+      <main className="admin-content" id="admin-products">
         {editorId !== undefined ? (
           <Suspense fallback={<Loading label="Đang tải trình chỉnh sửa sản phẩm…" />}>
             <ProductEditor
@@ -593,12 +623,12 @@ function AdminDashboard() {
                               <span style={{ fontWeight: 500 }}>{product.categoryName}</span>
                               <small className="admin-table-sub">{product.brandName}</small>
                             </td>
-                            <td>
+                            <td style={{ whiteSpace: 'nowrap' }}>
                               <b style={{ color: 'var(--admin-slate-900)' }}>
                                 {product.minPrice == null ? '—' : money(product.minPrice)}
                               </b>
                             </td>
-                            <td>
+                            <td style={{ whiteSpace: 'nowrap' }}>
                               <span style={{ fontWeight: 600 }}>{product.totalStock}</span>
                               <small className="admin-table-sub">
                                 <span
@@ -746,7 +776,7 @@ function AdminDashboard() {
         </div>
           </>
         )}
-      </section>
+      </main>
     </AdminShell>
   );
 }

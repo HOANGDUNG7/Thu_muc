@@ -161,7 +161,7 @@ header {
 .block { display: block; width: 100%; }
 .link-button { color: var(--orange); padding: 4px 0; background: none; font-size: 13px; display: inline-block; }
 .link-button:hover { text-decoration: underline; }
-.danger { color: var(--danger) !important; }
+.danger:not(.admin-btn):not(.admin-action) { color: var(--danger) !important; }
 .danger-fill { background: var(--danger) !important; }
 .icon-button { padding: 8px; border-radius: 8px; color: #777; }
 .icon-button:hover { background: var(--soft); color: var(--danger); }

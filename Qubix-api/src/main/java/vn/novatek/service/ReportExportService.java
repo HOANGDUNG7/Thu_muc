@@ -3,6 +3,8 @@ package vn.novatek.service;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.apache.poi.ss.usermodel.*;
@@ -10,12 +12,17 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import vn.novatek.common.ApiException;
+import vn.novatek.common.PageResponse;
 import vn.novatek.dto.AdminDto.*;
 
 /** Xuất báo cáo thống kê sang tệp Excel (.xlsx) bằng Apache POI. */
 @Service
 @RequiredArgsConstructor
 public class ReportExportService {
+
+    private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+    private static final int PAGE_SIZE = 100;
+    private static final int MAX_EXPORT_PAGES = 50;
 
     private final ReportService reports;
 
@@ -105,7 +112,12 @@ public class ReportExportService {
     }
 
     public byte[] exportProducts(LocalDate from, LocalDate to, Long categoryId, Long brandId) {
-        List<ProductRankRow> rows = reports.products(from, to, categoryId, brandId, 0, 100).content();
+        PageResponse<ProductRankRow> firstPage = reports.products(from, to, categoryId, brandId, 0, PAGE_SIZE);
+        List<ProductRankRow> rows = new ArrayList<>(firstPage.content());
+        int totalPages = Math.min(firstPage.totalPages(), MAX_EXPORT_PAGES);
+        for (int p = 1; p < totalPages; p++) {
+            rows.addAll(reports.products(from, to, categoryId, brandId, p, PAGE_SIZE).content());
+        }
         try (XSSFWorkbook wb = new XSSFWorkbook()) {
             Sheet sheet = wb.createSheet("Sản phẩm bán chạy");
             Styles st = Styles.of(wb);
@@ -130,12 +142,17 @@ public class ReportExportService {
     }
 
     public byte[] exportInventory(Long categoryId, Long brandId, String state) {
-        List<InventoryItem> rows = reports.inventory(categoryId, brandId, state, 0, 100).content();
+        PageResponse<InventoryItem> firstPage = reports.inventory(categoryId, brandId, state, 0, PAGE_SIZE);
+        List<InventoryItem> rows = new ArrayList<>(firstPage.content());
+        int totalPages = Math.min(firstPage.totalPages(), MAX_EXPORT_PAGES);
+        for (int p = 1; p < totalPages; p++) {
+            rows.addAll(reports.inventory(categoryId, brandId, state, p, PAGE_SIZE).content());
+        }
         try (XSSFWorkbook wb = new XSSFWorkbook()) {
             Sheet sheet = wb.createSheet("Tồn kho SKU");
             Styles st = Styles.of(wb);
             int r = writeTitle(sheet, st, "BÁO CÁO TỒN KHO SKU — QUBIX",
-                    "Ngày xuất: " + LocalDate.now(), 6);
+                    "Ngày xuất: " + LocalDate.now(VN_ZONE), 6);
 
             writeHeader(sheet, st, r++, "Mã SKU", "Sản phẩm", "Phiên bản", "Tồn kho", "Ngưỡng báo", "Tình trạng");
             for (InventoryItem item : rows) {
@@ -172,8 +189,18 @@ public class ReportExportService {
 
     private static void cell(Row row, int col, String value, CellStyle style) {
         Cell c = row.createCell(col);
-        c.setCellValue(value == null ? "" : value);
+        c.setCellValue(sanitizeExcelText(value));
         c.setCellStyle(style);
+    }
+
+    /** Chống CSV/Excel Formula Injection khi chuỗi bắt đầu bằng =, +, -, @, Tab hoặc CR. */
+    private static String sanitizeExcelText(String value) {
+        if (value == null || value.isEmpty()) return "";
+        char first = value.charAt(0);
+        if (first == '=' || first == '+' || first == '-' || first == '@' || first == '\t' || first == '\r') {
+            return "'" + value;
+        }
+        return value;
     }
 
     private static void numCell(Row row, int col, long value, CellStyle style) {

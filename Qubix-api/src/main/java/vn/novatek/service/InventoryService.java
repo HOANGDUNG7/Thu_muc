@@ -100,6 +100,12 @@ public class InventoryService {
     @Transactional
     public InventoryItem adjust(Long variantId, AdjustRequest r, Actor actor) {
         if (r.delta() == 0) throw ApiException.invalid("delta", "Số lượng thay đổi phải khác 0.");
+        if (r.reason() == AdjustReason.RESTOCK && r.delta() < 0) {
+            throw ApiException.invalid("delta", "Lý do Nhập hàng phải có số lượng thay đổi dương (+).");
+        }
+        if (r.reason() == AdjustReason.DAMAGED && r.delta() > 0) {
+            throw ApiException.invalid("delta", "Lý do Hàng hỏng phải có số lượng thay đổi âm (-).");
+        }
         String reason = switch (r.reason()) {
             case RESTOCK -> "Nhập hàng";
             case DAMAGED -> "Hàng hỏng";

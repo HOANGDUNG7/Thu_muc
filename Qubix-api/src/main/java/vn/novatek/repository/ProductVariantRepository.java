@@ -27,23 +27,30 @@ public interface ProductVariantRepository extends JpaRepository<ProductVariant, 
 
     long countByProductId(Long productId);
 
-    /** state: ALL, LOW, OUT (chỉ tính phiên bản ACTIVE). */
+    /** state: ALL, LOW, OUT (cảnh báo LOW/OUT chỉ tính phiên bản ACTIVE của sản phẩm đang mở bán ACTIVE). */
     @Query("select v from ProductVariant v join v.product p where "
             + "(lower(v.sku) like :q or p.nameSearch like :nq) and "
-            + "(:state = 'ALL' or (v.status = vn.novatek.enums.CatalogStatus.ACTIVE and "
+            + "(:state = 'ALL' or (v.status = vn.novatek.enums.CatalogStatus.ACTIVE "
+            + "and p.status = vn.novatek.enums.CatalogStatus.ACTIVE and "
             + "((:state = 'OUT' and v.stock = 0) or (:state = 'LOW' and v.stock > 0 "
             + "and v.stock <= coalesce(v.lowStockThreshold, :def)))))")
     Page<ProductVariant> searchInventory(@Param("q") String q, @Param("nq") String nq,
                                          @Param("state") String state, @Param("def") int def, Pageable pageable);
 
-    @Query("select count(v) from ProductVariant v where v.status = vn.novatek.enums.CatalogStatus.ACTIVE "
+    @Query("select count(v) from ProductVariant v join v.product p "
+            + "where v.status = vn.novatek.enums.CatalogStatus.ACTIVE "
+            + "and p.status = vn.novatek.enums.CatalogStatus.ACTIVE "
             + "and v.stock > 0 and v.stock <= coalesce(v.lowStockThreshold, :def)")
     long countLow(@Param("def") int def);
 
-    @Query("select count(v) from ProductVariant v where v.status = vn.novatek.enums.CatalogStatus.ACTIVE and v.stock = 0")
+    @Query("select count(v) from ProductVariant v join v.product p "
+            + "where v.status = vn.novatek.enums.CatalogStatus.ACTIVE "
+            + "and p.status = vn.novatek.enums.CatalogStatus.ACTIVE and v.stock = 0")
     long countOut();
 
-    @Query("select v from ProductVariant v where v.status = vn.novatek.enums.CatalogStatus.ACTIVE and "
+    @Query("select v from ProductVariant v join v.product p "
+            + "where v.status = vn.novatek.enums.CatalogStatus.ACTIVE "
+            + "and p.status = vn.novatek.enums.CatalogStatus.ACTIVE and "
             + "v.stock <= coalesce(v.lowStockThreshold, :def) order by v.stock asc, v.id asc")
     List<ProductVariant> findAlerts(@Param("def") int def, Pageable pageable);
 }

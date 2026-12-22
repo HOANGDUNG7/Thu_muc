@@ -130,7 +130,7 @@ public class ReportService {
         int pg = Math.max(page, 0);
         String where = "from product_variants v join products p on p.id = v.product_id join categories c on c.id = p.category_id "
                 + "where (:cat = 0 or c.id = :cat or c.parent_id = :cat) and (:brand = 0 or p.brand_id = :brand) and "
-                + "(:st = 'ALL' or (v.status = 'ACTIVE' and ((:st = 'OUT' and v.stock = 0) or (:st = 'LOW' and v.stock > 0 "
+                + "(:st = 'ALL' or (v.status = 'ACTIVE' and p.status = 'ACTIVE' and ((:st = 'OUT' and v.stock = 0) or (:st = 'LOW' and v.stock > 0 "
                 + "and v.stock <= coalesce(v.low_stock_threshold, :def)) or (:st = 'OK' and v.stock > coalesce(v.low_stock_threshold, :def)))))";
         long cat = categoryId == null ? 0L : categoryId;
         long brand = brandId == null ? 0L : brandId;

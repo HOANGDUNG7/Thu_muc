@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { api } from '../api/index.js';
 import { useAsync } from '../lib/useAsync.js';
+import { prepareUploadImage } from '../lib/imageUpload.js';
 
 import { ErrorState, Field, Loading } from '../components/ui/common.jsx';
 import Icon from '../components/ui/Icon.jsx';
@@ -174,11 +175,17 @@ function BrandForm({ value, busy, onClose, onSave, onUploaded }) {
   const upload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
+    if (file.size > 20 * 1024 * 1024) {
+      setError('Ảnh logo vượt quá 20 MB. Vui lòng chọn ảnh nhỏ hơn.');
+      event.target.value = '';
+      return;
+    }
     setLogoBusy(true);
     setError('');
-    const body = new FormData();
-    body.append('file', file);
     try {
+      const optimized = await prepareUploadImage(file);
+      const body = new FormData();
+      body.append('file', optimized);
       const updated = await api.admin.addBrandLogo(value.id, body);
       setLogoUrl(updated?.logoUrl || '');
       onUploaded();

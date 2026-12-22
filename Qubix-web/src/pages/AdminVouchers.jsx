@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../api/index.js';
 import { useAsync } from '../lib/useAsync.js';
 import { formatDateTime, money } from '../lib/format.js';
@@ -45,14 +45,21 @@ function toIsoOrNull(val) {
 
 export default function AdminVouchers() {
   const [q, setQ] = useState('');
+  const [debouncedQ, setDebouncedQ] = useState('');
   const [stateFilter, setStateFilter] = useState('');
   const [editing, setEditing] = useState(null); // null = list, 'new' = create, object = edit
   const [form, setForm] = useState(EMPTY_FORM);
   const action = useAction();
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => setDebouncedQ(q.trim()), 280);
+    return () => window.clearTimeout(timer);
+  }, [q]);
+
   const { data, loading, error, reload } = useAsync(
-    () => api.admin.vouchers({ q: q.trim() || undefined, state: stateFilter || undefined }),
-    [q, stateFilter]
+    () => api.admin.vouchers({ q: debouncedQ || undefined, state: stateFilter || undefined }),
+    [debouncedQ, stateFilter],
+    { keepPrevious: true }
   );
 
   const openCreate = () => {

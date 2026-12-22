@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState } from 'react';
 import { api } from '../api/index.js';
 import { money } from '../lib/format.js';
+import { prepareUploadImage } from '../lib/imageUpload.js';
 import { generateQubixSku, validateVariantFields } from '../lib/catalogStandards.js';
 import { Field } from '../components/ui/common.jsx';
 import { STATUS_LABEL } from './adminProductUtils.js';
@@ -210,14 +211,15 @@ function VariantRow({
                     accept="image/jpeg,image/png,image/webp"
                     aria-label={`Tải ảnh riêng SKU ${variant.sku}`}
                     disabled={busy}
-                    onChange={(event) => {
+                    onChange={async (event) => {
                       const file = event.target.files?.[0];
+                      event.target.value = '';
                       if (file) {
+                        const optimized = await prepareUploadImage(file);
                         const body = new FormData();
-                        body.append('file', file);
+                        body.append('file', optimized);
                         onAction(() => api.admin.addVariantImage(variant.id, body), `Đã cập nhật ảnh riêng ${variant.sku}.`);
                       }
-                      event.target.value = '';
                     }}
                     hidden
                   />

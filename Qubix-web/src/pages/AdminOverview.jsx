@@ -91,7 +91,6 @@ function RevenueChart({ points, range }) {
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-label="Biểu đồ doanh thu"
-        preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id="qdashBarGrad" x1="0" y1="0" x2="0" y2="1">

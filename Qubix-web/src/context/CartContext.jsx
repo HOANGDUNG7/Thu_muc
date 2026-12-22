@@ -102,9 +102,16 @@ export function CartProvider({ children }) {
     [toast]
   );
 
-  // Nạp giỏ khi trạng thái đăng nhập thay đổi.
+  // Nạp giỏ khi trạng thái đăng nhập thay đổi (bỏ qua trên khu vực /admin để không bắn API giỏ hàng khách lẻ).
   useEffect(() => {
     if (!ready) return undefined;
+    if (
+      typeof window !== 'undefined' &&
+      (window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/'))
+    ) {
+      setLoading(false);
+      return undefined;
+    }
     let live = true;
     setLoading(true);
     (async () => {

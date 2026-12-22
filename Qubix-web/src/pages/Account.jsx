@@ -20,6 +20,7 @@ function Profile() {
   const { user, setUser } = useAuth();
   const toast = useToast();
   const [form, setForm] = useState({ fullName: user?.fullName || '', phone: user?.phone || '' });
+  const syncedUserKey = React.useRef(`${user?.id ?? ''}:${user?.fullName ?? ''}:${user?.phone ?? ''}`);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
@@ -34,7 +35,10 @@ function Profile() {
   }, [user?.id]);
 
   useEffect(() => {
-    if (user) {
+    if (!user) return;
+    const nextKey = `${user.id ?? ''}:${user.fullName ?? ''}:${user.phone ?? ''}`;
+    if (nextKey !== syncedUserKey.current) {
+      syncedUserKey.current = nextKey;
       setForm({ fullName: user.fullName || '', phone: user.phone || '' });
     }
   }, [user]);

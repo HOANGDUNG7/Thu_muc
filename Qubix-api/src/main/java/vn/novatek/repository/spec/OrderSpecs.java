@@ -41,7 +41,7 @@ public final class OrderSpecs {
             if (from != null) ps.add(cb.greaterThanOrEqualTo(r.<Instant>get("createdAt"), from));
             if (to != null) ps.add(cb.lessThan(r.<Instant>get("createdAt"), to));
             if ("BANK_AWAITING".equals(group) || "OVERDUE".equals(group)) {
-                ps.add(cb.equal(r.get("paymentMethod"), PaymentMethod.BANK_TRANSFER));
+                ps.add(r.get("paymentMethod").in(PaymentMethod.BANK_TRANSFER, PaymentMethod.VNPAY));
                 ps.add(cb.equal(r.get("paymentStatus"), PaymentStatus.UNPAID));
                 ps.add(r.get("status").in(OrderStatus.PENDING_CONFIRMATION, OrderStatus.CONFIRMED));
                 if ("OVERDUE".equals(group)) ps.add(cb.lessThan(r.<Instant>get("paymentDueAt"), now));

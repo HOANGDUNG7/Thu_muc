@@ -1,6 +1,7 @@
 package vn.novatek.service;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,13 @@ public class CategoryAdminService {
     @Transactional(readOnly = true)
     public List<CategoryAdmin> tree() {
         List<Category> all = categories.findAllByOrderBySortOrderAscIdAsc();
+        if (all.isEmpty()) return List.of();
+        Map<Long, Long> directCounts = new HashMap<>();
+        for (Object[] row : products.countAllByCategory()) {
+            if (row[0] != null) {
+                directCounts.put(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
+            }
+        }
         Map<Long, List<Category>> kids = new LinkedHashMap<>();
         for (Category c : all) {
             if (c.parentId() != null) kids.computeIfAbsent(c.parentId(), k -> new ArrayList<>()).add(c);
@@ -32,9 +40,14 @@ public class CategoryAdminService {
         List<CategoryAdmin> out = new ArrayList<>();
         for (Category c : all) {
             if (c.parentId() != null) continue;
-            List<CategoryAdmin> ch = kids.getOrDefault(c.getId(), List.of()).stream()
-                    .map(k -> toAdmin(k, products.countByCategoryId(k.getId()), null)).toList();
-            out.add(toAdmin(c, products.countInBranch(c.getId()), ch));
+            long branchTotal = directCounts.getOrDefault(c.getId(), 0L);
+            List<CategoryAdmin> ch = new ArrayList<>();
+            for (Category k : kids.getOrDefault(c.getId(), List.of())) {
+                long kc = directCounts.getOrDefault(k.getId(), 0L);
+                branchTotal += kc;
+                ch.add(toAdmin(k, kc, null));
+            }
+            out.add(toAdmin(c, branchTotal, List.copyOf(ch)));
         }
         return out;
     }

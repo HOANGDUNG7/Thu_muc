@@ -14,6 +14,8 @@ const MOVEMENT_TONES = {
   RESTOCK: 'tone-success',
   CANCEL: 'tone-success',
   ORDER: 'tone-warning',
+  ADJUST: 'tone-info',
+  COUNT: 'tone-info',
   DAMAGED: 'tone-danger',
   STOCKTAKE: 'tone-info',
   OTHER: 'tone-neutral',
@@ -404,7 +406,15 @@ export default function Inventory() {
                           <code className="qdash-sku-code">{item.sku}</code>
                         </td>
                         <td className="qord-nowrap">
-                          <span className={`qinv-move-badge ${MOVEMENT_TONES[item.type] || 'tone-neutral'}`}>
+                          <span
+                            className={`qinv-move-badge ${
+                              item.type === 'ADJUST'
+                                ? item.qtyChange >= 0
+                                  ? 'tone-success'
+                                  : 'tone-danger'
+                                : MOVEMENT_TONES[item.type] || 'tone-neutral'
+                            }`}
+                          >
                             {MOVEMENT_NAMES[item.type] || item.type}
                           </span>
                         </td>
@@ -466,11 +476,21 @@ function StockForm({ item, initialMode = 'adjust', onClose, onSave, busy }) {
 
   const parsedDelta = delta === '' ? null : Number(delta);
   const nextAfterAdjust = parsedDelta != null && !Number.isNaN(parsedDelta) ? item.stock + parsedDelta : null;
-  const adjustInvalid = mode === 'adjust' && (parsedDelta === null || parsedDelta === 0 || nextAfterAdjust < 0);
+  const reasonDirectionMismatch =
+    mode === 'adjust' &&
+    parsedDelta !== null &&
+    !Number.isNaN(parsedDelta) &&
+    parsedDelta !== 0 &&
+    ((reason === 'RESTOCK' && parsedDelta < 0) || (reason === 'DAMAGED' && parsedDelta > 0));
+  const adjustInvalid =
+    mode === 'adjust' &&
+    (parsedDelta === null || !Number.isInteger(parsedDelta) || parsedDelta === 0 || nextAfterAdjust < 0 || reasonDirectionMismatch);
 
   const parsedCounted = counted === '' ? null : Number(counted);
   const countDiff = parsedCounted != null && !Number.isNaN(parsedCounted) ? parsedCounted - item.stock : null;
-  const countInvalid = mode === 'count' && (parsedCounted === null || !Number.isInteger(parsedCounted) || parsedCounted < 0);
+  const countInvalid =
+    mode === 'count' &&
+    (parsedCounted === null || !Number.isInteger(parsedCounted) || parsedCounted < 0 || !description.trim());
 
   const parsedThreshold = threshold === '' ? null : Number(threshold);
   const thresholdInvalid = mode === 'threshold' && (parsedThreshold === null || !Number.isInteger(parsedThreshold) || parsedThreshold < 0);
@@ -533,9 +553,12 @@ function StockForm({ item, initialMode = 'adjust', onClose, onSave, busy }) {
                 />
               </Field>
               {nextAfterAdjust !== null && (
-                <div className={`qinv-preview${nextAfterAdjust < 0 ? ' is-error' : ''}`}>
+                <div className={`qinv-preview${nextAfterAdjust < 0 || reasonDirectionMismatch ? ' is-error' : ''}`}>
                   Tồn hiện tại: <b>{item.stock}</b> → Sau điều chỉnh: <b>{nextAfterAdjust}</b>
                   {nextAfterAdjust < 0 && ' (Không thể xuất vượt quá tồn kho hiện tại)'}
+                  {nextAfterAdjust >= 0 &&
+                    reasonDirectionMismatch &&
+                    ' · Lý do Nhập kho cần số lượng dương (+); Hàng hỏng/lỗi cần số lượng âm (-).'}
                 </div>
               )}
               <Field label="Lý do điều chỉnh" htmlFor="stock-reason">
