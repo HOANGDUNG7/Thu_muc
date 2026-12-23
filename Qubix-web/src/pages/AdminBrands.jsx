@@ -118,6 +118,7 @@ export default function Brands() {
                         )
                       }
                     >
+                      <Icon name={brand.status === 'ACTIVE' ? 'eyeOff' : 'eye'} size={13} />
                       {brand.status === 'ACTIVE' ? 'Ẩn' : 'Hiện'}
                     </button>
                     <button
@@ -224,11 +225,11 @@ function BrandForm({ value, busy, onClose, onSave, onUploaded }) {
           </div>
         </div>
         <div className="oc-form-toolbar">
-          <button type="submit" form="oc-brand-form" className="primary admin-btn" disabled={busy}>
-            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu'}
-          </button>
           <button type="button" className="secondary admin-btn" onClick={onClose} disabled={busy}>
             <Icon name="reply" size={15} /> Quay lại
+          </button>
+          <button type="submit" form="oc-brand-form" className="primary admin-btn" disabled={busy}>
+            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu'}
           </button>
         </div>
       </div>

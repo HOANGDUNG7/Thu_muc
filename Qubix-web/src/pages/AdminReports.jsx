@@ -17,7 +17,7 @@ const STATUS_COLORS = {
 };
 
 const METHOD_COLORS = {
-  COD: '#0284c7',
+  COD: '#ff6900',
   BANK_TRANSFER: '#6366f1',
   VNPAY: '#059669',
 };
@@ -112,8 +112,8 @@ function ReportRevenueChart({ points }) {
       >
         <defs>
           <linearGradient id="qrepBarGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0284c7" />
-            <stop offset="100%" stopColor="#38bdf8" />
+            <stop offset="0%" stopColor="#ff6900" />
+            <stop offset="100%" stopColor="#ff9f59" />
           </linearGradient>
         </defs>
         {yTicks.map((ratio) => {
@@ -154,7 +154,7 @@ function ReportRevenueChart({ points }) {
                 y={pad.top}
                 width={step}
                 height={plotH}
-                fill={isHovered ? 'rgba(2, 132, 199, 0.06)' : 'transparent'}
+                fill={isHovered ? 'rgba(255, 105, 0, 0.06)' : 'transparent'}
               />
               <rect
                 x={cx - barW / 2}
@@ -162,7 +162,7 @@ function ReportRevenueChart({ points }) {
                 width={barW}
                 height={h}
                 rx={val > 0 ? 5 : 1}
-                fill={val === 0 ? '#e2e8f0' : isHovered ? '#0369a1' : 'url(#qrepBarGrad)'}
+                fill={val === 0 ? '#e2e8f0' : isHovered ? '#e65f00' : 'url(#qrepBarGrad)'}
               />
               {showLabel && (
                 <text x={cx} y={height - 6} textAnchor="middle" className="qdash-axis-text">
@@ -192,7 +192,7 @@ function BreakdownCard({ title, subtitle, items, total, labelMap, colorMap }) {
         <div className="qdash-cat-list">
           {items.map((item) => {
             const pct = total > 0 ? Math.round((item.count / total) * 1000) / 10 : 0;
-            const color = colorMap?.[item.key] || '#0284c7';
+            const color = colorMap?.[item.key] || '#ff6900';
             return (
               <div key={item.key} className="qdash-cat-item">
                 <div className="qdash-cat-top">
@@ -681,12 +681,12 @@ export default function Reports() {
                                 <td><b>{formatPeriodLabel(item.label)}</b></td>
                                 <td style={{ textAlign: 'right' }}>{item.orders}</td>
                                 <td style={{ textAlign: 'right' }}>
-                                  <strong style={{ color: '#0284c7' }}>{money(item.value)}</strong>
+                                  <strong style={{ color: 'var(--admin-orange-text)' }}>{money(item.value)}</strong>
                                 </td>
                                 <td>
                                   <div className="qrep-share-cell">
                                     <div className="qdash-bar-track" style={{ flex: 1 }}>
-                                      <div className="qdash-bar-fill" style={{ width: `${Math.max(3, pct)}%`, background: '#0284c7' }} />
+                                      <div className="qdash-bar-fill" style={{ width: `${Math.max(3, pct)}%`, background: 'var(--admin-orange)' }} />
                                     </div>
                                     <span>{pct}%</span>
                                   </div>
@@ -840,7 +840,7 @@ export default function Reports() {
                                 </td>
                                 <td style={{ textAlign: 'right' }}><b>{item.quantity}</b></td>
                                 <td style={{ textAlign: 'right' }}>
-                                  <strong style={{ color: '#0284c7' }}>{money(item.revenue)}</strong>
+                                  <strong style={{ color: 'var(--admin-orange-text)' }}>{money(item.revenue)}</strong>
                                 </td>
                                 <td>
                                   <div className="qrep-share-cell">

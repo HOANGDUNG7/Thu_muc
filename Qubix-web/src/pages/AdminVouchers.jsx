@@ -250,7 +250,7 @@ export default function AdminVouchers() {
     return {
       key: v.id,
       cells: [
-        <code style={{ fontWeight: 700, color: '#d70018' }}>{v.code}</code>,
+        <code style={{ fontWeight: 700, color: 'var(--admin-orange-text)', background: 'var(--admin-orange-light)', padding: '3px 8px', borderRadius: '6px' }}>{v.code}</code>,
         <div>
           <b>{v.name}</b>
           {v.description && <div className="admin-muted" style={{ margin: '2px 0 0', fontSize: '12px' }}>{v.description}</div>}
@@ -265,13 +265,18 @@ export default function AdminVouchers() {
           {v.startsAt ? formatDateTime(v.startsAt) : 'Ngay lập tức'} → {v.endsAt ? formatDateTime(v.endsAt) : 'Không giới hạn'}
         </span>,
         <span className={`admin-status ${st.cls}`}>{st.label}</span>,
-        <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-          <button type="button" className="admin-action" onClick={() => openEdit(v)}>Sửa</button>
+        <div className="admin-row-actions" style={{ justifyContent: 'flex-end' }}>
+          <button type="button" className="admin-action oc-edit" onClick={() => openEdit(v)}>
+            <Icon name="edit" size={13} /> Sửa
+          </button>
           <button type="button" className="admin-action" onClick={() => toggleActive(v)}>
+            <Icon name={v.active ? 'eyeOff' : 'eye'} size={13} />
             {v.active ? 'Tạm ngưng' : 'Kích hoạt'}
           </button>
           {v.usedCount === 0 && (
-            <button type="button" className="admin-action danger" onClick={() => remove(v)}>Xóa</button>
+            <button type="button" className="admin-action danger" onClick={() => remove(v)}>
+              <Icon name="trash" size={13} /> Xóa
+            </button>
           )}
         </div>,
       ],

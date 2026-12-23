@@ -1,79 +1,82 @@
 /* ==========================================================================
-   NOVATEK ADMIN DASHBOARD - OPENCART 4 DESIGN SYSTEM
+   QUBIX UNIFIED ADMIN DESIGN SYSTEM (SYNCHRONIZED WITH STOREFRONT)
+   Brand Accent: #ff6900 · Carbon Sidebar: #141519 · Surface: #f7f7f7 · Card: #fff (12px)
    ========================================================================== */
 
 :root {
-  --admin-orange: #1e91cf;
-  --admin-orange-hover: #1978ab;
-  --admin-orange-light: #e8f4fc;
-  --admin-orange-ring: rgba(30, 145, 207, 0.25);
+  --admin-orange: #ff6900;
+  --admin-orange-hover: #e65f00;
+  --admin-orange-text: #c94f00;
+  --admin-orange-light: #fff3eb;
+  --admin-orange-border: #ffd5b8;
+  --admin-orange-ring: rgba(255, 105, 0, 0.18);
 
-  --oc-primary: #1e91cf;
-  --oc-primary-hover: #1877ab;
-  --oc-sidebar-bg: #242d37;
-  --oc-sidebar-head: #19222e;
-  --oc-sidebar-border: #2b3642;
-  --oc-sidebar-sub: #293141;
-  --oc-sidebar-active: #0b91d2;
-  --oc-sidebar-active-bg: #171b21;
-  --oc-canvas: #f6f6f6;
-  --oc-card-border: #dfdfdf;
-  --oc-card-header: #f7f7f7;
+  --oc-primary: #ff6900;
+  --oc-primary-hover: #e65f00;
+  --oc-sidebar-bg: #141519;
+  --oc-sidebar-head: #191b20;
+  --oc-sidebar-border: #23252c;
+  --oc-sidebar-sub: #18191f;
+  --oc-sidebar-active: #ff6900;
+  --oc-sidebar-active-bg: rgba(255, 105, 0, 0.13);
+  --oc-canvas: #f7f7f7;
+  --oc-card-border: #e6e6eb;
+  --oc-card-header: #fafafa;
 
-  --admin-slate-900: #4c4d5a;
-  --admin-slate-800: #545454;
-  --admin-slate-700: #495057;
-  --admin-slate-600: #6c757d;
-  --admin-slate-500: #6d6d6d;
-  --admin-slate-400: #8a94a0;
-  --admin-slate-300: #ced4da;
-  --admin-slate-200: #dee2e6;
-  --admin-slate-100: #f1f3f5;
-  --admin-slate-50: #f8f9fa;
+  --admin-slate-900: #191919;
+  --admin-slate-800: #26262b;
+  --admin-slate-700: #3f3f46;
+  --admin-slate-600: #52525b;
+  --admin-slate-500: #71717a;
+  --admin-slate-400: #9ca3af;
+  --admin-slate-300: #d4d4d8;
+  --admin-slate-200: #e6e6eb;
+  --admin-slate-100: #f2f2f5;
+  --admin-slate-50: #fafafa;
 
-  --admin-success: #198754;
-  --admin-success-bg: #d1e7dd;
-  --admin-success-border: #badbcc;
-  --admin-success-text: #0f5132;
+  --admin-success: #16a34a;
+  --admin-success-bg: #e8f8ee;
+  --admin-success-border: #bbf7d0;
+  --admin-success-text: #15803d;
 
-  --admin-warning: #f3aa41;
-  --admin-warning-bg: #fff3cd;
-  --admin-warning-border: #ffecb5;
-  --admin-warning-text: #664d03;
+  --admin-warning: #f59e0b;
+  --admin-warning-bg: #fffbeb;
+  --admin-warning-border: #fde68a;
+  --admin-warning-text: #b45309;
 
-  --admin-danger: #dc3545;
-  --admin-danger-bg: #f8d7da;
-  --admin-danger-border: #f5c2c7;
-  --admin-danger-text: #842029;
+  --admin-danger: #dc2626;
+  --admin-danger-bg: #fef2f2;
+  --admin-danger-border: #fecaca;
+  --admin-danger-text: #b91c1c;
 
-  --admin-info: #1b80c2;
-  --admin-info-bg: #cff4fc;
-  --admin-info-border: #b6effb;
-  --admin-info-text: #055160;
+  --admin-info: #2563eb;
+  --admin-info-bg: #eff6ff;
+  --admin-info-border: #bfdbfe;
+  --admin-info-text: #1d4ed8;
 
-  --admin-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --admin-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --admin-shadow-md: 0 3px 8px rgba(0, 0, 0, 0.08);
-  --admin-shadow-lg: 0 6px 16px rgba(0, 0, 0, 0.12);
-  --admin-shadow-xl: 0 12px 28px rgba(0, 0, 0, 0.18);
+  --admin-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.03);
+  --admin-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+  --admin-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.06);
+  --admin-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.1);
+  --admin-shadow-xl: 0 20px 44px rgba(0, 0, 0, 0.16);
 }
 
-/* Base shell layout — OpenCart 4 #container */
+/* Base shell layout — Qubix Admin Workspace */
 .admin-shell {
   min-height: 100vh;
   display: flex;
   background-color: var(--oc-canvas);
-  color: #545454;
-  font-family: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--admin-slate-900);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Sidebar navigation — OpenCart 4 #column-left */
+/* Sidebar navigation — Qubix Carbon Dark (matches Storefront footer #141519) */
 .admin-sidebar {
-  width: 235px;
+  width: 244px;
   min-height: 100vh;
   background: var(--oc-sidebar-bg);
-  color: #b3cbdd;
+  color: #a1a1aa;
   display: flex;
   flex-direction: column;
   position: sticky;
@@ -82,7 +85,7 @@
   z-index: 40;
   flex-shrink: 0;
   transition: transform 0.25s ease;
-  border-right: 1px solid #1d252e;
+  border-right: 1px solid var(--oc-sidebar-border);
 }
 
 .admin-sidebar-header {
@@ -90,27 +93,26 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 16px;
-  background: #ffffff;
-  border-bottom: 1px solid #d8d8d8;
-  border-right: 1px solid #d8d8d8;
+  padding: 0 18px;
+  background: var(--oc-sidebar-bg);
+  border-bottom: 1px solid var(--oc-sidebar-border);
 }
 
 .admin-sidebar-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
-  color: #1b80c2;
+  color: #ffffff;
 }
 
 .admin-brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 4px;
-  background: #1e91cf;
+  border-radius: 9px;
+  background: var(--admin-orange);
   color: #fff;
   font-size: 17px;
   font-weight: 800;
@@ -122,68 +124,78 @@
   object-fit: contain;
   flex-shrink: 0;
   display: block;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.28));
 }
 
 .admin-brand-title {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .admin-brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  color: #242d37;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #ffffff;
   line-height: 1.1;
 }
 
 .admin-brand-badge {
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: #1e91cf;
-  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #ff8533;
+  background: rgba(255, 105, 0, 0.16);
+  border: 1px solid rgba(255, 105, 0, 0.28);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .oc-nav-banner {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 16px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.6px;
+  padding: 13px 18px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ffffff;
-  background: var(--oc-sidebar-head);
-  border-bottom: 1px solid var(--oc-sidebar-border);
+  color: #71717a;
+  background: transparent;
 }
 
 .admin-sidebar-close {
   display: none;
-  color: #6d6d6d;
+  color: #a1a1aa;
   padding: 6px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 .admin-sidebar-close:hover {
-  color: #212529;
-  background: #eeeeee;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-/* Sidebar Navigation Items — OpenCart #menu */
+/* Sidebar Navigation Items */
 .admin-sidebar-nav {
   flex: 1;
   overflow-y: auto;
-  padding: 0 0 20px;
+  padding: 4px 10px 20px;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  gap: 6px;
 }
 
 .admin-nav-group {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid var(--oc-sidebar-border);
+  gap: 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.admin-nav-group:last-child {
+  border-bottom: none;
 }
 
 .admin-nav-group-trigger {
@@ -191,37 +203,43 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 11px 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: #b3cbdd;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #a1a1aa;
   background: transparent;
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
 .admin-nav-group-trigger:hover {
-  background-color: #1b2127;
+  background-color: rgba(255, 255, 255, 0.05);
   color: #ffffff;
 }
 .admin-nav-group-trigger.has-active {
-  color: var(--oc-sidebar-active);
-  background-color: var(--oc-sidebar-active-bg);
+  color: #ffffff;
+}
+.admin-nav-group-trigger.has-active .admin-nav-group-trigger-left svg {
+  color: var(--admin-orange);
 }
 .admin-nav-group-trigger-left {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 .admin-nav-chevron {
-  opacity: 0.7;
+  opacity: 0.65;
   transition: transform 0.18s ease;
 }
 
 .admin-nav-submenu {
-  background-color: var(--oc-sidebar-sub);
+  background-color: transparent;
   display: flex;
   flex-direction: column;
+  gap: 2px;
+  padding-left: 4px;
 }
 
 .admin-nav-item {
@@ -229,11 +247,11 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 16px;
-  border-radius: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
   font-size: 13px;
-  font-weight: 400;
-  color: #b3cbdd;
+  font-weight: 500;
+  color: #a1a1aa;
   background: transparent;
   width: 100%;
   text-align: left;
@@ -243,43 +261,42 @@
 }
 
 .admin-nav-item.is-sub {
-  padding: 9px 16px 9px 26px;
+  padding: 8.5px 12px 8.5px 28px;
   font-size: 13px;
-  color: #8b98aa;
+  color: #a1a1aa;
 }
 .admin-nav-item.is-sub::before {
-  content: "»";
-  font-size: 14px;
-  line-height: 1;
-  color: #6d7a8c;
-  margin-right: 4px;
-  transition: margin-right 0.2s ease, color 0.15s;
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #52525b;
+  transition: background-color 0.15s, transform 0.15s;
 }
 .admin-nav-item.is-sub:hover::before {
-  margin-right: 8px;
-  color: #ffffff;
+  background: #d4d4d8;
 }
 
-.admin-nav-item:hover {
-  color: #ffffff;
-  background: #1b2127;
-}
+.admin-nav-item:hover,
 .admin-nav-item.is-sub:hover {
   color: #ffffff;
-  background: var(--oc-sidebar-bg);
+  background: rgba(255, 255, 255, 0.06);
 }
 
-.admin-nav-item.active {
-  color: var(--oc-sidebar-active);
+.admin-nav-item.active,
+.admin-nav-item.is-sub.active {
+  color: #ffffff;
   background: var(--oc-sidebar-active-bg);
   font-weight: 600;
-}
-.admin-nav-item.is-sub.active {
-  color: var(--oc-sidebar-active);
-  background: var(--oc-sidebar-bg);
+  box-shadow: inset 3px 0 0 var(--admin-orange);
 }
 .admin-nav-item.is-sub.active::before {
-  color: var(--oc-sidebar-active);
+  background: var(--admin-orange);
+  transform: translateY(-50%) scale(1.25);
 }
 
 .admin-nav-item .admin-nav-icon {
@@ -291,14 +308,14 @@
 }
 
 .admin-nav-item.active .admin-nav-icon {
-  color: var(--oc-sidebar-active);
+  color: var(--admin-orange);
 }
 
 /* Sidebar Footer */
 .admin-sidebar-footer {
-  padding: 12px 14px;
+  padding: 14px 16px;
   border-top: 1px solid var(--oc-sidebar-border);
-  background: #1e262f;
+  background: #111216;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -309,46 +326,47 @@
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 7px 10px;
-  border-radius: 3px;
+  padding: 8px 12px;
+  border-radius: 8px;
   font-size: 12px;
-  font-weight: 500;
-  color: #b3cbdd;
-  background: #2e3a47;
-  border: 1px solid #394756;
+  font-weight: 600;
+  color: #e4e4e7;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   transition: all 0.15s;
 }
 .admin-store-link:hover {
   color: #fff;
-  background: #1e91cf;
-  border-color: #1e91cf;
+  background: var(--admin-orange);
+  border-color: var(--admin-orange);
 }
 
 .admin-user-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
 }
 
 .admin-user-info {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   min-width: 0;
 }
 
 .admin-avatar {
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #1e91cf;
+  background: linear-gradient(135deg, #ff6900, #ff8833);
   color: #fff;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(255, 105, 0, 0.3);
 }
 
 .admin-user-meta {
@@ -358,30 +376,32 @@
 }
 
 .admin-user-name {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
-  color: #e2eaf2;
+  color: #f4f4f5;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .admin-user-role {
-  font-size: 10px;
-  color: #7f8a9b;
+  font-size: 10.5px;
+  color: #ff8533;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .admin-logout-btn {
-  color: #9fb2c7;
+  color: #a1a1aa;
   padding: 6px;
-  border-radius: 3px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
   transition: all 0.15s;
 }
 .admin-logout-btn:hover {
   color: #fff;
-  background: #dc3545;
+  background: var(--admin-danger);
 }
 
 /* Main Area Layout */
@@ -393,19 +413,20 @@
   min-height: 100vh;
 }
 
-/* Topbar Header — OpenCart 4 #header */
+/* Topbar Header — Matches Storefront sticky glass header */
 .admin-topbar {
   height: 56px;
-  background: #ffffff;
-  border-bottom: 1px solid #d8d8d8;
-  padding: 0 20px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #ececef;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   position: sticky;
   top: 0;
   z-index: 30;
-  box-shadow: 0 0 3px #cccccc;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
 .admin-topbar-left {
@@ -418,49 +439,49 @@
 
 .admin-menu-toggle {
   display: none;
-  padding: 6px 10px;
-  color: #6d6d6d;
-  border-radius: 3px;
+  padding: 7px 9px;
+  color: var(--admin-slate-700);
+  border-radius: 8px;
   flex-shrink: 0;
 }
 .admin-menu-toggle:hover {
-  background: #eeeeee;
-  color: #333333;
+  background: var(--admin-slate-100);
+  color: var(--admin-slate-900);
 }
 
 .admin-breadcrumbs {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 13px;
-  color: #6d6d6d;
+  color: var(--admin-slate-500);
   min-width: 0;
 }
 
 .admin-breadcrumb-root {
-  color: #1e91cf;
+  color: var(--admin-slate-500);
   font-size: 13px;
-  font-weight: 400;
-  padding: 3px 6px;
-  margin-left: -6px;
-  border-radius: 3px;
-  transition: color 0.15s;
+  font-weight: 500;
+  padding: 4px 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  transition: color 0.15s, background-color 0.15s;
   white-space: nowrap;
   flex-shrink: 0;
 }
 .admin-breadcrumb-root:hover {
-  color: #156d9c;
-  text-decoration: underline;
+  color: var(--admin-orange);
+  background: var(--admin-orange-light);
 }
 
 .admin-breadcrumbs span.sep {
-  color: #b5b5b5;
+  color: #d4d4d8;
   flex-shrink: 0;
 }
 
 .admin-breadcrumbs strong {
-  color: #4c4d5a;
-  font-weight: 600;
+  color: var(--admin-slate-900);
+  font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -469,7 +490,7 @@
 .admin-topbar-right {
   display: flex;
   align-items: center;
-  gap: 0;
+  gap: 8px;
   height: 100%;
   flex-shrink: 0;
 }
@@ -478,127 +499,147 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  height: 56px;
-  padding: 0 14px;
-  color: #6d6d6d;
+  height: 36px;
+  padding: 0 13px;
+  color: var(--admin-slate-700);
   font-size: 13px;
-  font-weight: 400;
-  border-left: 1px solid #eeeeee;
-  background: transparent;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid #e6e6eb;
+  background: #ffffff;
   cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   text-decoration: none;
 }
 .oc-header-link:hover {
-  background: #eeeeee;
-  color: #333333;
+  background: var(--admin-orange-light);
+  border-color: var(--admin-orange-border);
+  color: var(--admin-orange);
 }
 
-/* Content Container — OpenCart #content > .container-fluid */
+/* Content Container */
 .admin-content {
   flex: 1;
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 16px 20px 48px;
+  padding: 22px 24px 52px;
 }
 
-/* Page Heading — OpenCart .page-header */
+/* Page Heading — Unified across all 12 Admin screens */
 .admin-page-heading {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
-  margin: 0 0 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e9e9e9;
+  margin: 0 0 18px;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .admin-page-heading h1 {
   margin: 0;
-  font-family: "Open Sans", sans-serif;
-  font-size: 28px;
-  font-weight: 300;
-  color: #4c4d5a;
-  letter-spacing: 0;
-  text-shadow: 0 1px #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--admin-slate-900);
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
 .admin-eyebrow {
-  margin: 0 0 2px;
-  color: #1e91cf;
+  margin: 0 0 3px;
+  color: var(--admin-orange);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.4px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .admin-muted {
   margin: 4px 0 0;
-  color: #6c757d;
+  color: var(--admin-slate-500);
   font-size: 13px;
+  line-height: 1.5;
 }
 
-/* OpenCart 4 Buttons (Bootstrap 5 + OpenCart Blue) */
+/* Qubix Unified Buttons (8px radius, #ff6900 Primary, #fff Secondary, #dc2626 Danger) */
 .admin-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 4px;
+  gap: 7px;
+  padding: 8.5px 16px;
+  border-radius: 8px;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.12s;
   white-space: nowrap;
   border: 1px solid transparent;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .admin-btn.primary,
-button.primary {
-  background: #1e91cf;
+.admin-shell button.primary,
+.admin-login-wrap button.primary {
+  background: var(--admin-orange);
   color: #ffffff;
-  border-color: #1978ab;
-  border-radius: 4px;
-  box-shadow: none;
+  border-color: var(--admin-orange);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(255, 105, 0, 0.2);
 }
 .admin-btn.primary:hover:not(:disabled),
-button.primary:hover:not(:disabled) {
-  background: #1877ab;
-  border-color: #14638f;
-  box-shadow: none;
+.admin-shell button.primary:hover:not(:disabled),
+.admin-login-wrap button.primary:hover:not(:disabled) {
+  background: var(--admin-orange-hover);
+  border-color: var(--admin-orange-hover);
+  box-shadow: 0 4px 12px rgba(255, 105, 0, 0.28);
 }
 
 .admin-btn.secondary,
-button.secondary {
-  background: #f8f9fa;
-  color: #212529;
-  border-color: #ced4da;
-  border-radius: 4px;
-  box-shadow: none;
+.admin-shell button.secondary,
+.admin-login-wrap button.secondary {
+  background: #ffffff;
+  color: var(--admin-slate-900);
+  border-color: var(--admin-slate-300);
+  border-radius: 8px;
+  box-shadow: var(--admin-shadow-sm);
 }
 .admin-btn.secondary:hover:not(:disabled),
-button.secondary:hover:not(:disabled) {
-  background: #e9ecef;
-  border-color: #adb5bd;
-  color: #212529;
+.admin-shell button.secondary:hover:not(:disabled),
+.admin-login-wrap button.secondary:hover:not(:disabled) {
+  background: var(--admin-slate-50);
+  border-color: var(--admin-slate-900);
+  color: var(--admin-slate-900);
 }
 
 .admin-btn.danger,
-button.danger {
-  background: #dc3545;
+.admin-shell button.danger,
+.admin-login-wrap button.danger {
+  background: var(--admin-danger);
   color: #ffffff !important;
-  border-color: #dc3545;
-  border-radius: 4px;
+  border-color: var(--admin-danger);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.18);
 }
 .admin-btn.danger:hover:not(:disabled),
-button.danger:hover:not(:disabled) {
-  background: #bb2d3b;
-  border-color: #b02a37;
+.admin-shell button.danger:hover:not(:disabled),
+.admin-login-wrap button.danger:hover:not(:disabled) {
+  background: #b91c1c;
+  border-color: #b91c1c;
   color: #ffffff !important;
+}
+
+.admin-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--admin-slate-100);
+  color: var(--admin-slate-700);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 /* OpenCart Dashboard Tiles (.tile, .tile-primary, .tile-success, .tile-warning, .tile-danger) */
@@ -627,7 +668,7 @@ button.danger:hover:not(:disabled) {
 .oc-tile:hover {
   opacity: 0.94;
 }
-.oc-tile-primary { background-color: #1b80c2; }
+.oc-tile-primary { background-color: var(--admin-orange); }
 .oc-tile-success { background-color: #53b953; }
 .oc-tile-warning { background-color: #f3aa41; }
 .oc-tile-danger { background-color: #e45847; }
@@ -679,12 +720,14 @@ button.danger:hover:not(:disabled) {
   background-color: rgba(0, 0, 0, 0.12);
 }
 
-/* OpenCart Card Wrapper */
+/* Qubix Card Wrapper (Unified 12px rounded cards across all Admin pages) */
 .oc-card {
   background: #ffffff;
   border: 1px solid var(--oc-card-border);
-  border-radius: 0;
+  border-radius: 12px;
   margin-bottom: 18px;
+  box-shadow: var(--admin-shadow);
+  overflow: hidden;
 }
 
 .oc-card-header {
@@ -692,12 +735,12 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 10px 15px;
+  padding: 13px 18px;
   background: var(--oc-card-header);
-  border-bottom: 1px solid var(--oc-card-border);
+  border-bottom: 1px solid #ececef;
   font-size: 14px;
-  font-weight: 600;
-  color: #4c4d5a;
+  font-weight: 700;
+  color: var(--admin-slate-900);
 }
 
 .oc-card-header-title {
@@ -705,12 +748,15 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   gap: 8px;
 }
-
-.oc-card-body {
-  padding: 15px;
+.oc-card-header-title svg {
+  color: var(--admin-orange);
 }
 
-/* Dashboard Hero Banner (clean OpenCart range bar) */
+.oc-card-body {
+  padding: 18px;
+}
+
+/* Dashboard Hero Banner */
 .admin-hero-banner {
   display: flex;
   align-items: center;
@@ -719,25 +765,22 @@ button.danger:hover:not(:disabled) {
   flex-wrap: wrap;
   padding: 0 0 12px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #e9e9e9;
+  border-bottom: 1px solid #ececef;
   background: transparent;
-  color: #4c4d5a;
-  box-shadow: none;
-  border-radius: 0;
+  color: var(--admin-slate-900);
 }
 
 .admin-hero-banner-copy h1 {
   margin: 0;
-  font-size: 28px;
-  font-weight: 300;
-  color: #4c4d5a;
-  text-shadow: 0 1px #fff;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--admin-slate-900);
 }
 
 .admin-hero-banner-copy p {
   margin: 4px 0 0;
   font-size: 13px;
-  color: #6c757d;
+  color: var(--admin-slate-500);
 }
 
 .admin-hero-banner-actions {
@@ -749,32 +792,31 @@ button.danger:hover:not(:disabled) {
 
 .admin-range-pills {
   display: inline-flex;
-  border-radius: 4px;
-  overflow: hidden;
-  border: 1px solid #ced4da;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--oc-card-border);
   background: #ffffff;
+  box-shadow: var(--admin-shadow-sm);
 }
 .admin-range-pills button {
-  padding: 6px 12px;
-  border-radius: 0;
+  padding: 6px 13px;
+  border-radius: 7px;
   font-size: 12px;
-  font-weight: 500;
-  color: #495057;
-  background: #f8f9fa;
-  border-right: 1px solid #ced4da;
+  font-weight: 600;
+  color: var(--admin-slate-600);
+  background: transparent;
+  border-right: none;
   transition: all 0.15s;
 }
-.admin-range-pills button:last-child {
-  border-right: none;
-}
 .admin-range-pills button:hover {
-  background: #e9ecef;
-  color: #212529;
+  background: var(--admin-slate-100);
+  color: var(--admin-slate-900);
 }
 .admin-range-pills button.active {
-  background: #1e91cf;
+  background: var(--admin-orange);
   color: #ffffff;
-  box-shadow: none;
+  box-shadow: 0 1px 4px rgba(255, 105, 0, 0.25);
 }
 
 /* Status Filter Pills */
@@ -934,13 +976,13 @@ button.danger:hover:not(:disabled) {
   margin-bottom: 24px;
 }
 
-/* Panels — OpenCart 4 .card (sharp border-radius: 0, crisp #dfdfdf border) */
+/* Panels — Unified Qubix 12px rounded card */
 .admin-panel {
   background: #ffffff;
   border: 1px solid var(--oc-card-border);
-  border-radius: 0;
+  border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: none;
+  box-shadow: var(--admin-shadow);
   margin-bottom: 18px;
 }
 
@@ -1241,20 +1283,20 @@ button.danger:hover:not(:disabled) {
   font-weight: 700;
 }
 
-/* Tables — OpenCart 4 .table.table-bordered.table-hover inside .card */
+/* Tables — Unified Qubix clean horizontal-divider table */
 .admin-table-meta {
   padding: 4px 2px 10px;
   font-size: 13px;
-  color: #6c757d;
+  color: var(--admin-slate-500);
 }
 .admin-table-meta span {
-  color: #8a94a0;
+  color: var(--admin-slate-400);
 }
 
 .admin-table-wrap {
   background: #ffffff;
   border: 1px solid var(--oc-card-border);
-  border-radius: 0;
+  border-radius: 10px;
   overflow-x: auto;
   box-shadow: none;
 }
@@ -1263,31 +1305,37 @@ button.danger:hover:not(:disabled) {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  min-width: 800px;
+  min-width: 780px;
 }
 
 .admin-table th {
-  background: #f7f7f7;
-  color: #4c4d5a;
-  font-size: 12px;
+  background: #fafafa;
+  color: var(--admin-slate-600);
+  font-size: 11.5px;
   font-weight: 700;
-  text-transform: none;
-  letter-spacing: 0;
-  padding: 10px 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 11px 14px;
   white-space: nowrap;
-  border: 1px solid #dee2e6;
+  border: none;
+  border-bottom: 1px solid var(--oc-card-border);
 }
 
 .admin-table td {
-  padding: 10px 12px;
-  border: 1px solid #dee2e6;
-  color: #545454;
+  padding: 12px 14px;
+  border: none;
+  border-bottom: 1px solid #f1f1f4;
+  color: var(--admin-slate-800);
   font-size: 13px;
   vertical-align: middle;
 }
 
-.admin-table tr:hover td {
-  background-color: #f5f9fc;
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover td {
+  background-color: #fffaf6;
 }
 
 .admin-table-sub {
@@ -1405,52 +1453,54 @@ button.danger:hover:not(:disabled) {
   background: var(--admin-slate-400);
 }
 
-/* Row Action Buttons — OpenCart 4 .btn-primary / .btn-light / .btn-danger */
+/* Row Action Buttons — Unified Qubix Clean Pill/Chip Actions */
 .admin-row-actions {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .admin-action {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 10px;
-  border-radius: 4px;
+  justify-content: center;
+  gap: 5px;
+  padding: 5.5px 11px;
+  border-radius: 7px;
   font-size: 12px;
-  font-weight: 500;
-  color: #212529;
-  background: #f8f9fa;
-  border: 1px solid #ced4da;
+  font-weight: 600;
+  color: var(--admin-slate-800);
+  background: #ffffff;
+  border: 1px solid var(--admin-slate-300);
   transition: all 0.15s;
+  white-space: nowrap;
 }
 
-.admin-action:hover {
-  background: #e9ecef;
-  border-color: #adb5bd;
-  color: #212529;
+.admin-action:hover:not(:disabled) {
+  background: #fff8f3;
+  border-color: var(--admin-orange);
+  color: var(--admin-orange);
 }
 
 .admin-action.oc-edit {
-  background: #1e91cf;
-  border-color: #1978ab;
-  color: #ffffff;
+  background: var(--admin-orange-light);
+  border-color: var(--admin-orange-border);
+  color: var(--admin-orange-text);
 }
-.admin-action.oc-edit:hover {
-  background: #1877ab;
-  border-color: #14638f;
+.admin-action.oc-edit:hover:not(:disabled) {
+  background: var(--admin-orange);
+  border-color: var(--admin-orange);
   color: #ffffff;
 }
 
 .admin-action.danger {
-  color: #ffffff !important;
-  background: #dc3545;
-  border-color: #dc3545;
+  color: var(--admin-danger) !important;
+  background: var(--admin-danger-bg);
+  border-color: var(--admin-danger-border);
 }
-.admin-action.danger:hover {
-  background: #bb2d3b;
-  border-color: #b02a37;
+.admin-action.danger:hover:not(:disabled) {
+  background: var(--admin-danger);
+  border-color: var(--admin-danger);
   color: #ffffff !important;
 }
 
@@ -1485,8 +1535,9 @@ button.danger:hover:not(:disabled) {
   position: relative;
   padding: 12px 16px;
   margin-bottom: 14px;
-  border-radius: 4px;
+  border-radius: 10px;
   font-size: 13px;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1560,17 +1611,17 @@ button.danger:hover:not(:disabled) {
   overflow-y: auto;
   padding: 20px 24px;
   background: #ffffff;
-  border-radius: 0;
+  border-radius: 14px;
   box-shadow: var(--admin-shadow-xl);
   border: 1px solid var(--oc-card-border);
 }
 
 .admin-dialog h2 {
   margin: -20px -24px 18px;
-  padding: 12px 24px;
-  font-size: 15px;
-  font-weight: 600;
-  color: #4c4d5a;
+  padding: 14px 24px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--admin-slate-900);
   background: var(--oc-card-header);
   border-bottom: 1px solid var(--oc-card-border);
 }
@@ -1677,16 +1728,17 @@ button.danger:hover:not(:disabled) {
   padding: 18px 20px;
   background: #ffffff;
   border: 1px solid var(--oc-card-border);
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
+  overflow: hidden;
 }
 
 .admin-form-section h3 {
   margin: -18px -20px 16px;
-  padding: 10px 20px;
+  padding: 12px 20px;
   font-size: 14px;
-  font-weight: 600;
-  color: #4c4d5a;
+  font-weight: 700;
+  color: var(--admin-slate-900);
   background: var(--oc-card-header);
   border-bottom: 1px solid var(--oc-card-border);
 }
@@ -2410,7 +2462,7 @@ button.danger:hover:not(:disabled) {
   font-size: 16px;
 }
 
-/* Login & Access Denied — OpenCart Clean Card Login */
+/* Login & Access Denied — Qubix Brand Auth Card (Matches Storefront /dang-nhap) */
 .admin-login-wrap {
   min-height: 100vh;
   display: grid;
@@ -2421,12 +2473,12 @@ button.danger:hover:not(:disabled) {
 
 .admin-login {
   width: 100%;
-  max-width: 420px;
-  padding: 28px 30px;
+  max-width: 430px;
+  padding: 32px 34px;
   background: #ffffff;
-  border-radius: 0;
+  border-radius: 14px;
   border: 1px solid var(--oc-card-border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
 }
 
 .admin-login-brand {
@@ -2607,21 +2659,20 @@ button.danger:hover:not(:disabled) {
 .oc-form-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
-  margin: 0 0 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #e9e9e9;
+  margin: 0 0 18px;
+  padding-bottom: 0;
+  border-bottom: none;
   flex-wrap: wrap;
 }
 
 .oc-form-header-left h1 {
   margin: 0;
-  font-family: "Open Sans", sans-serif;
-  font-size: 28px;
-  font-weight: 300;
-  color: #4c4d5a;
-  text-shadow: 0 1px #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--admin-slate-900);
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
 
@@ -2630,12 +2681,13 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   gap: 6px;
   margin-top: 4px;
-  font-size: 12px;
-  color: #6c757d;
+  font-size: 12.5px;
+  color: var(--admin-slate-500);
 }
 .oc-form-breadcrumb button {
-  color: #1e91cf;
-  font-size: 12px;
+  color: var(--admin-orange);
+  font-size: 12.5px;
+  font-weight: 600;
   padding: 0;
   background: transparent;
   border: none;
@@ -2648,45 +2700,44 @@ button.danger:hover:not(:disabled) {
 .oc-form-toolbar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
-/* OpenCart 4 Nav Tabs (.nav-tabs) */
+/* Qubix Nav Tabs (Matches Storefront header active underline #ff6900) */
 .oc-nav-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  border-bottom: 1px solid #dee2e6;
+  gap: 6px;
+  border-bottom: 1px solid var(--oc-card-border);
   margin: 0 0 20px;
   padding: 0;
   list-style: none;
 }
 
 .oc-nav-tabs button {
-  padding: 9px 16px;
-  font-size: 13px;
+  padding: 10px 16px;
+  font-size: 13.5px;
   font-weight: 500;
-  color: #6c757d;
+  color: var(--admin-slate-500);
   background: transparent;
-  border: 1px solid transparent;
-  border-bottom: none;
-  border-radius: 3px 3px 0 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
   margin-bottom: -1px;
   cursor: pointer;
-  transition: color 0.15s, background-color 0.15s;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
 
 .oc-nav-tabs button:hover {
-  color: #495057;
-  border-color: #eeeeee #eeeeee #dee2e6;
-  background: #fafafa;
+  color: var(--admin-slate-900);
+  background: rgba(255, 105, 0, 0.04);
 }
 
 .oc-nav-tabs button.active {
-  color: #333333;
-  font-weight: 600;
-  background: #ffffff;
-  border-color: #dee2e6 #dee2e6 #ffffff;
+  color: var(--admin-orange);
+  font-weight: 700;
+  background: transparent;
+  border-bottom-color: var(--admin-orange);
 }
 
 .oc-tab-pane {
@@ -2714,11 +2765,11 @@ button.danger:hover:not(:disabled) {
 
 .oc-form-horizontal .field > label {
   margin: 0;
-  padding-top: 8px;
+  padding-top: 9px;
   text-align: right;
   font-size: 13px;
-  font-weight: 700;
-  color: #545454;
+  font-weight: 600;
+  color: var(--admin-slate-700);
 }
 
 .oc-form-horizontal .field > input,
@@ -2734,12 +2785,12 @@ button.danger:hover:not(:disabled) {
 .oc-form-horizontal .field > select,
 .oc-form-horizontal .field > textarea {
   width: 100%;
-  min-height: 36px;
-  padding: 6px 11px;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
   font-size: 13px;
-  color: #212529;
+  color: var(--admin-slate-900);
   background: #ffffff;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
@@ -2748,15 +2799,15 @@ button.danger:hover:not(:disabled) {
 .oc-form-horizontal .field > input:focus,
 .oc-form-horizontal .field > select:focus,
 .oc-form-horizontal .field > textarea:focus {
-  border-color: #1e91cf;
-  box-shadow: 0 0 0 3px rgba(30, 145, 207, 0.2);
+  border-color: var(--admin-orange);
+  box-shadow: 0 0 0 3px var(--admin-orange-ring);
 }
 
 .oc-form-horizontal .field > small.hint {
   display: block;
   margin-top: 5px;
   font-size: 12px;
-  color: #6c757d;
+  color: var(--admin-slate-500);
 }
 
 .oc-form-horizontal .oc-form-row {
@@ -2765,33 +2816,33 @@ button.danger:hover:not(:disabled) {
   column-gap: 20px;
   align-items: start;
   padding: 14px 0;
-  border-top: 1px solid #ededed;
+  border-top: 1px solid #f0f0f3;
 }
 .oc-form-horizontal .oc-form-row:first-child {
   border-top: none;
   padding-top: 4px;
 }
 .oc-form-horizontal .oc-form-row-label {
-  padding-top: 6px;
+  padding-top: 8px;
   text-align: right;
   font-size: 13px;
-  font-weight: 700;
-  color: #545454;
+  font-weight: 600;
+  color: var(--admin-slate-700);
 }
 
 .oc-fieldset {
   border: none;
   padding: 0;
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
 .oc-fieldset legend {
   width: 100%;
-  font-size: 16px;
-  font-weight: 400;
-  color: #4c4d5a;
-  padding-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--admin-slate-900);
+  padding-bottom: 10px;
   margin-bottom: 12px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #ececef;
 }
 
 @media (max-width: 768px) {
@@ -2815,32 +2866,33 @@ button.danger:hover:not(:disabled) {
   }
 }
 
-/* OpenCart 4 Layout & Module Configuration */
+/* Qubix Layout & Module Configuration */
 .oc-layout-preview-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 10px 14px;
-  background: #f8f9fa;
-  border: 1px solid #dee2e6;
+  padding: 11px 14px;
+  background: var(--admin-slate-50);
+  border: 1px solid var(--oc-card-border);
+  border-radius: 10px;
   margin-bottom: 16px;
   font-size: 12px;
-  color: #495057;
+  color: var(--admin-slate-700);
 }
 .oc-layout-preview-step {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   background: #ffffff;
-  border: 1px solid #ced4da;
-  border-radius: 3px;
+  border: 1px solid var(--admin-orange-border);
+  border-radius: 6px;
   font-weight: 600;
-  color: #1b80c2;
+  color: var(--admin-orange-text);
 }
 .oc-layout-preview-arrow {
-  color: #adb5bd;
+  color: var(--admin-slate-400);
   font-weight: 700;
 }
 
@@ -2851,8 +2903,8 @@ button.danger:hover:not(:disabled) {
   gap: 7px;
   cursor: pointer;
   font-size: 12px;
-  font-weight: 500;
-  color: #495057;
+  font-weight: 600;
+  color: var(--admin-slate-700);
   user-select: none;
 }
 .oc-switch input {
@@ -2862,7 +2914,7 @@ button.danger:hover:not(:disabled) {
   height: 20px;
   min-height: 20px;
   border-radius: 999px;
-  background: #ced4da;
+  background: #d4d4d8;
   position: relative;
   cursor: pointer;
   transition: background-color 0.18s ease;
@@ -2883,7 +2935,7 @@ button.danger:hover:not(:disabled) {
   transition: transform 0.18s ease;
 }
 .oc-switch input:checked {
-  background: #1e91cf;
+  background: var(--admin-orange);
 }
 .oc-switch input:checked::after {
   transform: translateX(18px);
@@ -2898,13 +2950,13 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: #fff3cd;
-  border: 1px solid #ffecb5;
-  color: #664d03;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--admin-warning-bg);
+  border: 1px solid var(--admin-warning-border);
+  color: var(--admin-warning-text);
   font-size: 11px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .oc-module-count {
@@ -2912,11 +2964,11 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   gap: 4px;
   margin-top: 4px;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: #e8f4fc;
-  border: 1px solid #b6dff7;
-  color: #156d9c;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--admin-orange-light);
+  border: 1px solid var(--admin-orange-border);
+  color: var(--admin-orange-text);
   font-size: 11px;
   font-weight: 600;
 }
@@ -2925,11 +2977,11 @@ button.danger:hover:not(:disabled) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
-  border-radius: 3px;
-  background: #fff3cd;
-  border: 1px solid #ffecb5;
-  color: #664d03;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--admin-warning-bg);
+  border: 1px solid var(--admin-warning-border);
+  color: var(--admin-warning-text);
   font-size: 12px;
   font-weight: 600;
 }
@@ -3062,20 +3114,20 @@ button.danger:hover:not(:disabled) {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: #f8f9fa;
-  border: 1px solid #ced4da;
-  border-radius: 3px;
-  color: #333333;
+  width: 38px;
+  height: 38px;
+  background: #ffffff;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
+  color: var(--admin-slate-800);
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 .oc-btn-filter-mobile:hover,
 .oc-btn-filter-mobile.active {
-  background: #e2e6ea;
-  border-color: #b1bbc4;
-  color: #1e91cf;
+  background: var(--admin-orange-light);
+  border-color: var(--admin-orange-border);
+  color: var(--admin-orange);
 }
 
 .oc-list-layout {
@@ -3114,35 +3166,35 @@ button.danger:hover:not(:disabled) {
 .oc-filter-label {
   display: block;
   margin-bottom: 6px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
-  color: #545454;
+  color: var(--admin-slate-600);
   line-height: 1.35;
 }
 
 .oc-filter-group input,
 .oc-filter-group select {
   width: 100% !important;
-  height: 35px;
-  min-height: 35px;
-  padding: 6px 10px;
+  height: 38px;
+  min-height: 38px;
+  padding: 6px 11px;
   font-size: 13px;
-  color: #212529;
+  color: var(--admin-slate-900);
   background-color: #ffffff;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
   outline: none;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 
 .oc-filter-group input::placeholder {
-  color: #888f96;
+  color: var(--admin-slate-400);
 }
 
 .oc-filter-group input:focus,
 .oc-filter-group select:focus {
-  border-color: #1e91cf;
-  box-shadow: 0 0 0 3px rgba(30, 145, 207, 0.2);
+  border-color: var(--admin-orange);
+  box-shadow: 0 0 0 3px var(--admin-orange-ring);
 }
 
 .oc-filter-range {
@@ -3153,7 +3205,7 @@ button.danger:hover:not(:disabled) {
 }
 
 .oc-filter-range-sep {
-  color: #6c757d;
+  color: var(--admin-slate-500);
   font-size: 13px;
   user-select: none;
 }
@@ -3162,8 +3214,8 @@ button.danger:hover:not(:disabled) {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  gap: 6px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 6px;
   padding-top: 4px;
 }
 
@@ -3172,42 +3224,44 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 34px;
+  flex: 1;
+  height: 36px;
   padding: 0 14px;
   font-size: 13px;
-  font-weight: 500;
-  color: #212529;
-  background-color: #f8f9fa;
-  border: 1px solid #ced4da;
-  border-radius: 4px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--admin-orange);
+  border: 1px solid var(--admin-orange);
+  border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .oc-btn-filter:hover {
-  background-color: #e9ecef;
-  border-color: #adb5bd;
+  background-color: var(--admin-orange-hover);
+  border-color: var(--admin-orange-hover);
+  box-shadow: 0 2px 8px rgba(255, 105, 0, 0.22);
 }
 
 .oc-btn-reset {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  color: #6c757d;
+  color: var(--admin-slate-600);
   background-color: #ffffff;
-  border: 1px solid #6c757d;
-  border-radius: 4px;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .oc-btn-reset:hover {
-  color: #ffffff;
-  background-color: #6c757d;
-  border-color: #6c757d;
+  color: var(--admin-slate-900);
+  background-color: var(--admin-slate-100);
+  border-color: var(--admin-slate-900);
 }
 
 .oc-card-table-footer {
@@ -3216,18 +3270,46 @@ button.danger:hover:not(:disabled) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid #ededed;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #f0f0f3;
 }
 
-.oc-card-table-footer .pagination {
+.oc-card-table-footer .pagination,
+.admin-shell .pagination {
   margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.admin-shell .pagination button {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--oc-card-border);
+  background: #ffffff;
+  color: var(--admin-slate-700);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.admin-shell .pagination button:hover:not(:disabled):not(.active) {
+  border-color: var(--admin-orange);
+  color: var(--admin-orange);
+  background: var(--admin-orange-light);
+}
+
+.admin-shell .pagination button.active {
+  background: var(--admin-orange);
+  border-color: var(--admin-orange);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(255, 105, 0, 0.22);
 }
 
 .oc-table-summary {
   font-size: 12.5px;
-  color: #6c757d;
+  color: var(--admin-slate-500);
   margin-left: auto;
 }
 
@@ -3298,11 +3380,11 @@ button.danger:hover:not(:disabled) {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 18px;
+  padding: 17px 19px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  border: 1px solid var(--oc-card-border);
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
   text-align: left;
   transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
@@ -3312,8 +3394,8 @@ button.danger:hover:not(:disabled) {
 }
 
 .qdash-kpi-card.is-clickable:hover {
-  border-color: #93c5fd;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  border-color: var(--admin-orange-border);
+  box-shadow: 0 6px 18px rgba(255, 105, 0, 0.08);
   transform: translateY(-1px);
 }
 
@@ -3327,22 +3409,22 @@ button.danger:hover:not(:disabled) {
 .qdash-kpi-label {
   font-size: 12.5px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--admin-slate-500);
 }
 
 .qdash-kpi-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.qdash-kpi-icon.tone-blue { background: #e0f2fe; color: #0284c7; }
+.qdash-kpi-icon.tone-blue { background: var(--admin-orange-light); color: var(--admin-orange); }
 .qdash-kpi-icon.tone-emerald { background: #dcfce7; color: #059669; }
-.qdash-kpi-icon.tone-indigo { background: #e0e7ff; color: #4f46e5; }
+.qdash-kpi-icon.tone-indigo { background: #eef2ff; color: #4f46e5; }
 .qdash-kpi-icon.tone-amber { background: #fef3c7; color: #d97706; }
 
 .qdash-kpi-value {
@@ -3364,10 +3446,11 @@ button.danger:hover:not(:disabled) {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 14px;
+  padding: 11px 16px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid var(--oc-card-border);
+  border-radius: 12px;
+  box-shadow: var(--admin-shadow);
   flex-wrap: wrap;
 }
 
@@ -3457,10 +3540,10 @@ button.danger:hover:not(:disabled) {
 /* Shared Card Container */
 .qdash-card {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border: 1px solid var(--oc-card-border);
+  border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--admin-shadow);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -3479,28 +3562,29 @@ button.danger:hover:not(:disabled) {
   margin: 0;
   font-size: 15.5px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--admin-slate-900);
 }
 
 .qdash-card-head p {
   margin: 3px 0 0;
   font-size: 12.5px;
-  color: #64748b;
+  color: var(--admin-slate-500);
 }
 
 .qdash-link-btn {
   background: transparent;
   border: none;
-  color: #0284c7;
+  color: var(--admin-orange);
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  padding: 4px 6px;
-  border-radius: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  transition: background-color 0.15s;
 }
 
 .qdash-link-btn:hover {
-  background: #f0f9ff;
+  background: var(--admin-orange-light);
 }
 
 /* Tier 3: Analytics Grid (8:4) */
@@ -3668,9 +3752,9 @@ button.danger:hover:not(:disabled) {
 .qdash-pay-tag {
   font-size: 11px;
   font-weight: 600;
-  color: #0369a1;
-  background: #e0f2fe;
-  padding: 2px 7px;
+  color: var(--admin-orange-text);
+  background: var(--admin-orange-light);
+  padding: 2px 8px;
   border-radius: 999px;
 }
 
@@ -3696,11 +3780,11 @@ button.danger:hover:not(:disabled) {
 }
 
 .qdash-mini-btn {
-  padding: 5px 10px;
-  border-radius: 6px;
-  border: 1px solid #cbd5e1;
+  padding: 5.5px 11px;
+  border-radius: 7px;
+  border: 1px solid var(--admin-slate-300);
   background: #ffffff;
-  color: #1e293b;
+  color: var(--admin-slate-800);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -3708,9 +3792,9 @@ button.danger:hover:not(:disabled) {
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
 
-.qdash-mini-btn:hover {
-  background: #0284c7;
-  border-color: #0284c7;
+.qdash-mini-btn:hover:not(:disabled) {
+  background: var(--admin-orange);
+  border-color: var(--admin-orange);
   color: #ffffff;
 }
 
@@ -3747,8 +3831,8 @@ button.danger:hover:not(:disabled) {
   color: #475569;
 }
 
-.qdash-rank.rank-1 { background: #fef3c7; color: #b45309; }
-.qdash-rank.rank-2 { background: #e2e8f0; color: #334155; }
+.qdash-rank.rank-1 { background: linear-gradient(135deg, #ff6900, #ff8833); color: #ffffff; }
+.qdash-rank.rank-2 { background: #e4e4e7; color: #27272a; }
 .qdash-rank.rank-3 { background: #ffedd5; color: #c2410c; }
 
 .qdash-top-info {
@@ -3778,8 +3862,8 @@ button.danger:hover:not(:disabled) {
   white-space: nowrap;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #eff6ff;
-  color: #1d4ed8;
+  background: var(--admin-orange-light);
+  color: var(--admin-orange-text);
   font-size: 12px;
   font-weight: 700;
 }
@@ -3870,6 +3954,10 @@ button.danger:hover:not(:disabled) {
   vertical-align: middle;
 }
 
+.qdash-table tr:hover td {
+  background-color: #fffaf6;
+}
+
 .qdash-table tr:last-child td {
   border-bottom: none;
 }
@@ -3935,8 +4023,8 @@ button.danger:hover:not(:disabled) {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: #0284c7;
-  margin-bottom: 2px;
+  color: var(--admin-orange);
+  margin-bottom: 3px;
 }
 
 .qrep-tabs {
@@ -3945,13 +4033,13 @@ button.danger:hover:not(:disabled) {
 
 .qrep-filter-bar {
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 14px 16px;
+  border: 1px solid var(--oc-card-border);
+  border-radius: 12px;
+  padding: 15px 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--admin-shadow);
 }
 
 .qrep-presets {
@@ -3962,11 +4050,11 @@ button.danger:hover:not(:disabled) {
 }
 
 .qrep-preset-btn {
-  padding: 5px 12px;
+  padding: 5.5px 13px;
   border-radius: 999px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #475569;
+  border: 1px solid var(--oc-card-border);
+  background: var(--admin-slate-50);
+  color: var(--admin-slate-600);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -3974,13 +4062,14 @@ button.danger:hover:not(:disabled) {
 }
 
 .qrep-preset-btn:hover {
-  border-color: #93c5fd;
-  color: #0369a1;
+  border-color: var(--admin-orange-border);
+  color: var(--admin-orange);
+  background: var(--admin-orange-light);
 }
 
 .qrep-preset-btn.active {
-  background: #0284c7;
-  border-color: #0284c7;
+  background: var(--admin-orange);
+  border-color: var(--admin-orange);
   color: #ffffff;
 }
 
@@ -4008,20 +4097,20 @@ button.danger:hover:not(:disabled) {
 
 .qrep-field input,
 .qrep-field select {
-  height: 36px;
-  padding: 0 10px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
   background: #ffffff;
-  color: #0f172a;
+  color: var(--admin-slate-900);
   font-size: 13px;
 }
 
 .qrep-field input:focus,
 .qrep-field select:focus {
   outline: none;
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  border-color: var(--admin-orange);
+  box-shadow: 0 0 0 3px var(--admin-orange-ring);
 }
 
 .qrep-filter-btns {
@@ -4125,13 +4214,13 @@ button.danger:hover:not(:disabled) {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 13px;
   font-weight: 700;
-  color: #0284c7;
+  color: var(--admin-orange-text);
   cursor: pointer;
 }
 
 .qord-code-link:hover {
   text-decoration: underline;
-  color: #0369a1;
+  color: var(--admin-orange);
 }
 
 .qord-pay-cell {
@@ -4251,9 +4340,9 @@ button.danger:hover:not(:disabled) {
 
 .qord-chip:hover,
 .qord-chip.active {
-  background: #e0f2fe;
-  border-color: #0284c7;
-  color: #0369a1;
+  background: var(--admin-orange-light);
+  border-color: var(--admin-orange);
+  color: var(--admin-orange-text);
 }
 
 .qord-field {
@@ -4265,24 +4354,24 @@ button.danger:hover:not(:disabled) {
 .qord-field span {
   font-size: 12px;
   font-weight: 600;
-  color: #334155;
+  color: var(--admin-slate-700);
 }
 
 .qord-field input,
 .qord-field textarea {
-  padding: 8px 11px;
-  border: 1px solid #cbd5e1;
-  border-radius: 7px;
+  padding: 9px 12px;
+  border: 1px solid var(--admin-slate-300);
+  border-radius: 8px;
   font-size: 13px;
   font-family: inherit;
-  color: #0f172a;
+  color: var(--admin-slate-900);
 }
 
 .qord-field input:focus,
 .qord-field textarea:focus {
   outline: none;
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+  border-color: var(--admin-orange);
+  box-shadow: 0 0 0 3px var(--admin-orange-ring);
 }
 
 .qord-modal-foot {
@@ -4299,8 +4388,8 @@ button.danger:hover:not(:disabled) {
    QUBIX FULL-WIDTH INVENTORY WORKSPACE (.qinv-*)
    ========================================================================== */
 .qinv-kpi-active {
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16) !important;
+  border-color: var(--admin-orange) !important;
+  box-shadow: 0 0 0 2px var(--admin-orange-ring) !important;
 }
 
 .qinv-row-btns {
@@ -4366,16 +4455,16 @@ button.danger:hover:not(:disabled) {
 
 .qinv-mode-tabs button.active {
   background: #ffffff;
-  color: #0284c7;
+  color: var(--admin-orange);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 
 .qinv-preview {
   padding: 8px 12px;
-  border-radius: 7px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  color: #0369a1;
+  border-radius: 8px;
+  background: var(--admin-orange-light);
+  border: 1px solid var(--admin-orange-border);
+  color: var(--admin-orange-text);
   font-size: 12.5px;
 }
 
@@ -4396,11 +4485,11 @@ button.danger:hover:not(:disabled) {
 }
 
 .qacc-avatar {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--admin-slate-100);
+  color: var(--admin-slate-700);
   font-size: 12.5px;
   font-weight: 800;
   display: inline-flex;
@@ -4410,8 +4499,8 @@ button.danger:hover:not(:disabled) {
 }
 
 .qacc-avatar.is-admin {
-  background: #e0e7ff;
-  color: #4338ca;
+  background: var(--admin-orange-light);
+  color: var(--admin-orange);
 }
 
 .qacc-name-row {
@@ -4425,8 +4514,8 @@ button.danger:hover:not(:disabled) {
   font-weight: 700;
   padding: 1px 7px;
   border-radius: 999px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--admin-orange-light);
+  color: var(--admin-orange-text);
 }
 
 .qacc-role-badge {
@@ -4435,18 +4524,19 @@ button.danger:hover:not(:disabled) {
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
-  background: #f1f5f9;
-  color: #475569;
+  background: var(--admin-slate-100);
+  color: var(--admin-slate-700);
 }
 
 .qacc-role-badge.is-admin {
-  background: #eef2ff;
-  color: #4338ca;
+  background: var(--admin-orange-light);
+  color: var(--admin-orange-text);
 }
 
 .qdash-mini-btn.is-danger {
-  border-color: #fecaca;
-  color: #dc2626;
+  background: var(--admin-danger-bg);
+  border-color: var(--admin-danger-border);
+  color: var(--admin-danger);
 }
 
 .qdash-mini-btn.is-danger:hover:not(:disabled) {

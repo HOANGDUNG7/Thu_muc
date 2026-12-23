@@ -523,11 +523,11 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
           </div>
         </div>
         <div className="oc-form-toolbar">
-          <button type="submit" form="oc-module-form" className="primary admin-btn" disabled={busy}>
-            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu module'}
-          </button>
           <button type="button" className="secondary admin-btn" disabled={busy} onClick={onClose}>
             <Icon name="reply" size={15} /> Quay lại
+          </button>
+          <button type="submit" form="oc-module-form" className="primary admin-btn" disabled={busy}>
+            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu module'}
           </button>
         </div>
       </div>
@@ -585,8 +585,8 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
                   </span>
                   <div>
                     {(type === 'BANNER_SLIDER' || type === 'PROMO_BANNER') && (
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '10px', padding: '10px 12px', background: '#eef7fc', border: '1px solid #b6dff7', borderRadius: '4px' }}>
-                        <div style={{ fontSize: '12.5px', color: '#155d87', maxWidth: '520px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', marginBottom: '10px', padding: '12px 14px', background: 'var(--admin-orange-light)', border: '1px solid var(--admin-orange-border)', borderRadius: '10px' }}>
+                        <div style={{ fontSize: '12.5px', color: '#7c2d12', maxWidth: '520px' }}>
                           {type === 'BANNER_SLIDER' ? (
                             <>
                               <b>Mẹo tạo Slider nhiều trang (như mi.com):</b> Chỉ cần tạo <b>1 Module</b> duy nhất loại <i>Banner trình chiếu (Slider)</i> và tích chọn <b>nhiều ảnh banner</b> bên dưới — các ảnh sẽ tự ghép thành các trang trượt ngang mượt mà!
@@ -647,8 +647,8 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
                                   gap: '10px',
                                   padding: '8px 10px',
                                   background: isChecked ? '#ffffff' : 'transparent',
-                                  border: isChecked ? '1px solid #90caf9' : '1px solid #e9ecef',
-                                  borderRadius: '4px',
+                                  border: isChecked ? '1px solid var(--admin-orange-border)' : '1px solid #e9ecef',
+                                  borderRadius: '8px',
                                 }}
                               >
                                 <input
@@ -670,7 +670,7 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
                                 )}
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                   <div style={{ fontSize: '13px', fontWeight: 600, color: '#212529' }}>
-                                    {isChecked && <span style={{ color: '#1e91cf', marginRight: '6px' }}>Trang #{pos + 1}:</span>}
+                                    {isChecked && <span style={{ color: 'var(--admin-orange-text)', marginRight: '6px' }}>Trang #{pos + 1}:</span>}
                                     {c.title}
                                     {!c.active && <span style={{ color: '#842029', marginLeft: '6px' }}>(đang ẩn)</span>}
                                   </div>
@@ -739,7 +739,7 @@ function ModuleForm({ item, bannerOnly = false, contentItems, productGroups, bus
                       </div>
                     ) : (
                       <p className="admin-muted" style={{ margin: 0 }}>
-                        Chưa có ảnh slide nào. Hãy nhấn nút <b>+ Tải nhanh nhiều ảnh Slide</b> màu xanh ở trên để chọn nhiều ảnh cùng lúc!
+                        Chưa có ảnh slide nào. Hãy nhấn nút <b>+ Tải nhanh nhiều ảnh Slide</b> màu cam ở trên để chọn nhiều ảnh cùng lúc!
                       </p>
                     )}
                   </div>

@@ -456,16 +456,6 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
         </div>
         <div className="oc-form-toolbar">
           <button
-            type="submit"
-            form="admin-product-form"
-            className="primary admin-btn"
-            disabled={busy || categoriesLoading || brandsLoading || uploadingImages || hasInvalidDirtyVariant}
-            title="Lưu sản phẩm"
-          >
-            <Icon name="save" size={15} />
-            <span>{busy ? (busyMessage || 'Đang lưu…') : 'Lưu'}</span>
-          </button>
-          <button
             type="button"
             className="secondary admin-btn"
             onClick={onClose}
@@ -474,6 +464,16 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
           >
             <Icon name="reply" size={15} />
             <span>Quay lại</span>
+          </button>
+          <button
+            type="submit"
+            form="admin-product-form"
+            className="primary admin-btn"
+            disabled={busy || categoriesLoading || brandsLoading || uploadingImages || hasInvalidDirtyVariant}
+            title="Lưu sản phẩm"
+          >
+            <Icon name="save" size={15} />
+            <span>{busy ? (busyMessage || 'Đang lưu…') : 'Lưu'}</span>
           </button>
         </div>
       </div>
@@ -649,7 +649,7 @@ export default function ProductEditor({ productId, onClose, onCreated, onChanged
                       type="checkbox"
                       checked={Boolean(draft.pinnedInMenu)}
                       onChange={(e) => setDraft({ ...draft, pinnedInMenu: e.target.checked })}
-                      style={{ width: '16px', height: '16px', accentColor: '#1e91cf', margin: 0 }}
+                      style={{ width: '16px', height: '16px', accentColor: 'var(--admin-orange)', margin: 0 }}
                     />
                     <span>Ưu tiên hiển thị sản phẩm này trên Mega Menu của danh mục (Top 5)</span>
                   </label>

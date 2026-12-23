@@ -21,7 +21,7 @@ const STATUS_COLORS = {
   CANCELLED: '#ef4444',
 };
 
-const CATEGORY_COLORS = ['#1e91cf', '#10b981', '#6366f1', '#f59e0b', '#ec4899', '#64748b'];
+const CATEGORY_COLORS = ['#ff6900', '#2563eb', '#10b981', '#8b5cf6', '#f59e0b', '#64748b'];
 
 function compactMoney(value) {
   const n = Number(value) || 0;
@@ -94,12 +94,12 @@ function RevenueChart({ points, range }) {
       >
         <defs>
           <linearGradient id="qdashBarGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1e91cf" />
-            <stop offset="100%" stopColor="#60a5fa" />
+            <stop offset="0%" stopColor="#ff6900" />
+            <stop offset="100%" stopColor="#ff9f59" />
           </linearGradient>
           <linearGradient id="qdashBarHover" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0b6fa4" />
-            <stop offset="100%" stopColor="#1e91cf" />
+            <stop offset="0%" stopColor="#d95300" />
+            <stop offset="100%" stopColor="#ff6900" />
           </linearGradient>
         </defs>
 
@@ -147,7 +147,7 @@ function RevenueChart({ points, range }) {
                 y={pad.top}
                 width={step}
                 height={plotH}
-                fill={isHovered ? 'rgba(30, 145, 207, 0.06)' : 'transparent'}
+                fill={isHovered ? 'rgba(255, 105, 0, 0.06)' : 'transparent'}
               />
               <rect
                 x={x}

@@ -226,6 +226,9 @@ function ProductGroupForm({ group, busy, onClose, onSave }) {
           </div>
         </div>
         <div className="oc-form-toolbar">
+          <button type="button" className="secondary admin-btn" disabled={busy} onClick={onClose}>
+            <Icon name="reply" size={15} /> Quay lại
+          </button>
           <button
             type="button"
             className="primary admin-btn"
@@ -233,9 +236,6 @@ function ProductGroupForm({ group, busy, onClose, onSave }) {
             onClick={() => onSave({ ...group, title: selectedFrameCategory ? selectedFrameCategory.name : title.trim(), source, categoryId, products })}
           >
             <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu nhóm'}
-          </button>
-          <button type="button" className="secondary admin-btn" disabled={busy} onClick={onClose}>
-            <Icon name="reply" size={15} /> Quay lại
           </button>
         </div>
       </div>

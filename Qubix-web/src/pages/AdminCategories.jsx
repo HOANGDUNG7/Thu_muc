@@ -110,6 +110,7 @@ export default function Categories() {
                   <Icon name="edit" size={13} /> Sửa
                 </button>
                 <button className="admin-action" type="button" onClick={() => toggle(category)}>
+                  <Icon name={category.status === 'ACTIVE' ? 'eyeOff' : 'eye'} size={13} />
                   {category.status === 'ACTIVE' ? 'Ẩn' : 'Hiện'}
                 </button>
                 <button className="admin-action danger" type="button" onClick={() => remove(category)}>
@@ -147,11 +148,11 @@ function CategoryForm({ value, categories, busy, onClose, onSave }) {
           </div>
         </div>
         <div className="oc-form-toolbar">
-          <button type="submit" form="oc-category-form" className="primary admin-btn" disabled={busy}>
-            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu'}
-          </button>
           <button type="button" className="secondary admin-btn" onClick={onClose} disabled={busy}>
             <Icon name="reply" size={15} /> Quay lại
+          </button>
+          <button type="submit" form="oc-category-form" className="primary admin-btn" disabled={busy}>
+            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu'}
           </button>
         </div>
       </div>

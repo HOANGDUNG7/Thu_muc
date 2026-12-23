@@ -185,15 +185,15 @@ export default function AdminHomeContent() {
             </div>
           </div>
           <div className="oc-form-toolbar">
+            <button type="button" className="secondary admin-btn" onClick={() => setView(null)}>
+              <Icon name="reply" size={15} /> Quay lại
+            </button>
             <button
               type="button"
               className="primary admin-btn"
               onClick={() => setEditingShortcut({ ...EMPTY_SHORTCUT, sortOrder: shortcuts.length })}
             >
               ＋ Thêm ô danh mục
-            </button>
-            <button type="button" className="secondary admin-btn" onClick={() => setView(null)}>
-              <Icon name="reply" size={15} /> Quay lại
             </button>
           </div>
         </div>
@@ -404,11 +404,11 @@ function ShortcutForm({ item, busy, feedback, onClearFieldError, onClose, onSave
           </div>
         </div>
         <div className="oc-form-toolbar">
-          <button type="submit" form="oc-home-content-form" className="primary admin-btn" disabled={busy}>
-            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}
-          </button>
           <button type="button" className="secondary admin-btn" disabled={busy} onClick={onClose}>
             <Icon name="reply" size={15} /> Quay lại
+          </button>
+          <button type="submit" form="oc-home-content-form" className="primary admin-btn" disabled={busy}>
+            <Icon name="save" size={15} /> {busy ? 'Đang lưu…' : 'Lưu thay đổi'}
           </button>
         </div>
       </div>

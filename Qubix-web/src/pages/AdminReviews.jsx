@@ -3,6 +3,7 @@ import { api } from '../api/index.js';
 import { useAsync } from '../lib/useAsync.js';
 import { formatDateTime } from '../lib/format.js';
 import { ErrorState, Loading, Pagination } from '../components/ui/common.jsx';
+import Icon from '../components/ui/Icon.jsx';
 import { DataTable, Feedback, FilterCard, FilterField, PageHeading, useAction } from './AdminShared.jsx';
 
 const EMPTY_REVIEW_FILTER = { q: '', rating: '' };
@@ -109,9 +110,11 @@ export default function AdminReviews() {
                       )}
                     </div>,
                     formatDateTime(r.createdAt),
-                    <button type="button" className="admin-action danger" disabled={action.busy} onClick={() => remove(r)}>
-                      Xóa
-                    </button>,
+                    <div className="admin-row-actions" style={{ justifyContent: 'flex-end' }}>
+                      <button type="button" className="admin-action danger" disabled={action.busy} onClick={() => remove(r)}>
+                        <Icon name="trash" size={13} /> Xóa
+                      </button>
+                    </div>,
                   ],
                 }))}
                 empty="Chưa có đánh giá sản phẩm nào phù hợp với bộ lọc."

@@ -448,11 +448,11 @@ function CreateAdminForm({ busy, onClose, onSave }) {
           </div>
         </div>
         <div className="oc-form-toolbar">
-          <button type="submit" form="oc-create-admin-form" className="primary admin-btn" disabled={busy}>
-            <Icon name="save" size={15} /> {busy ? 'Đang tạo…' : 'Lưu'}
-          </button>
           <button type="button" className="secondary admin-btn" onClick={onClose} disabled={busy}>
             <Icon name="reply" size={15} /> Quay lại
+          </button>
+          <button type="submit" form="oc-create-admin-form" className="primary admin-btn" disabled={busy}>
+            <Icon name="save" size={15} /> {busy ? 'Đang tạo…' : 'Lưu'}
           </button>
         </div>
       </div>
@@ -607,7 +607,7 @@ function UserDetail({ detail, currentUserId, busy, onChangeRole, onToggleLock, o
               </div>
               <div className="qdash-kpi-card">
                 <span className="qdash-kpi-label">Tổng chi tiêu (hoàn thành)</span>
-                <strong className="qdash-kpi-value" style={{ color: '#0284c7' }}>{money(totalSpent)}</strong>
+                <strong className="qdash-kpi-value" style={{ color: 'var(--admin-orange-text)' }}>{money(totalSpent)}</strong>
               </div>
             </div>
 

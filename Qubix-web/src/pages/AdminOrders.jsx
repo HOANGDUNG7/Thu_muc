@@ -341,6 +341,9 @@ export default function Orders() {
             </div>
           </div>
           <div className="oc-form-toolbar">
+            <button className="secondary admin-btn" type="button" onClick={() => setSelectedId(null)}>
+              <Icon name="reply" size={15} /> Quay lại
+            </button>
             {detail.data && (
               <button
                 className="primary admin-btn"
@@ -350,9 +353,6 @@ export default function Orders() {
                 In hóa đơn
               </button>
             )}
-            <button className="secondary admin-btn" type="button" onClick={() => setSelectedId(null)}>
-              <Icon name="reply" size={15} /> Quay lại
-            </button>
           </div>
         </div>
 
